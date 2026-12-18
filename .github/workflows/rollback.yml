@@ -1,0 +1,23 @@
+name: Rollback
+# Undoes everything on main since a chosen rollback tag, by adding a revert commit (history is kept).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Rollback tag to return to (e.g. rollback/20261218-1030). See the Tags page."
+        required: true
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rev-parse "refs/tags/${{ inputs.tag }}" >/dev/null
+          git revert --no-commit "${{ inputs.tag }}..HEAD" || git revert --no-commit -m 1 "${{ inputs.tag }}..HEAD"
+          git commit -m "Rollback to ${{ inputs.tag }}"
+          git push

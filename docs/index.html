@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund Tilt Tracker</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--mute:#667085;--line:#e3e6eb;--pos:#0f8a5f;--neg:#c93b3b;--accent:#2f5bd8;--posbg:15,138,95;--negbg:201,59,59}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--ink:#e8ebf0;--mute:#8b94a3;--line:#2a303a;--pos:#3ecf8e;--neg:#ff6b6b;--accent:#7a9bff;--posbg:62,207,142;--negbg:255,107,107}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.chip{font:inherit;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.chip.on{border-color:var(--accent);background:rgba(47,91,216,.12);font-weight:600}
+.funds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fund{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.fund.sel{border-color:var(--accent)}
+.fund b{display:block;font-size:13px;color:var(--mute)}
+.fund span{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.gap{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.bridge{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:13px;color:var(--mute)}
+.bridge b{color:var(--ink);font-variant-numeric:tabular-nums}
+.box{display:grid;grid-template-columns:44px repeat(3,1fr);gap:6px;align-items:stretch}
+.box .h{font-size:12px;color:var(--mute);text-align:center;align-self:center}
+.cell{border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;cursor:pointer;min-height:84px;font-variant-numeric:tabular-nums}
+.cell.sel{outline:2px solid var(--accent)}
+.cell .c{font-size:18px;font-weight:650}.cell .w{font-size:11px;color:var(--ink);opacity:.7}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl th{font-weight:500;color:var(--mute);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:6px;text-align:right;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.bar{position:relative;height:14px;min-width:90px}
+.bar i{position:absolute;top:2px;height:10px;border-radius:2px}
+.bar:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.warn{background:rgba(201,59,59,.1);border:1px solid var(--neg);border-radius:10px;padding:8px 12px;font-size:13px;margin:12px 0}
+.note{background:rgba(224,160,30,.15);border:1px solid #e0a01e;border-radius:10px;padding:8px 12px;font-size:13px;margin:12px 0}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:12px;margin:16px 0 40px}
+@media(max-width:520px){.fund span{font-size:18px}.gap{font-size:22px}.cell .c{font-size:15px}main{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Fund Tilt Tracker</h1>
+  <div class="sub" id="asof">Loading…</div>
+  <div id="banners"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div class="row" id="groups"></div>
+      <div class="seg" id="periods"></div>
+    </div>
+    <div class="sub" style="margin-top:10px">Tap two funds to compare them.</div>
+    <div class="funds" id="funds" style="margin-top:6px"></div>
+  </div>
+  <div class="card" id="gapcard"></div>
+  <div class="card">
+    <h2>Where the gap came from: size / style box</h2>
+    <div class="sub" style="margin-bottom:8px">Each cell: contribution to the gap (percentage points) and how much more or less of the cell the first fund holds. Tap a cell to filter the stock list.</div>
+    <div class="box" id="box"></div>
+  </div>
+  <div class="card">
+    <h2 id="tt">Stocks that moved the gap most</h2>
+    <div class="sub" style="margin-bottom:6px">Contribution = (weight in first fund − weight in second) × (stock return − second fund's return). Small weight differences don't show up here, however big the move.</div>
+    <div class="scroll"><table class="tbl" id="tbl"></table></div>
+  </div>
+  <footer id="foot"></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const P = ["1D","1W","1M","YTD","1Y"];
+const SIZE = ["Large","Mid","Small"], STY = ["Value","Blend","Growth"];
+const S = {idx:null, ret:null, status:null, gd:{}, g:0, p:0, pair:[0,1], cell:null};
+const fmt = (x,d=2) => x==null||isNaN(x) ? "–" : (x>0?"+":"")+x.toFixed(d)+"%";
+const cls = x => x>0.0005?"pos":x<-0.0005?"neg":"";
+const pp = x => {if(x==null||isNaN(x)) return "–"; const t=x.toFixed(2); return (Math.abs(x)<0.005?"":x>0?"+":"")+(t==="-0.00"?"0.00":t)};
+try{const q=JSON.parse(localStorage.getItem("ftt")||"{}"); Object.assign(S,{g:q.g||0,p:q.p||0});}catch(e){}
+const save=()=>{try{localStorage.setItem("ftt",JSON.stringify({g:S.g,p:S.p}))}catch(e){}};
+
+async function j(u){const r=await fetch(u,{cache:"no-cache"}); if(!r.ok) throw new Error(u+" "+r.status); return r.json();}
+async function init(){
+  try{
+    [S.idx,S.ret] = await Promise.all([j("data/index.json"),j("data/returns.json")]);
+    try{S.status = await j("data/status.json");}catch(e){}
+    if(S.g>=S.idx.groups.length) S.g=0;
+    await render();
+  }catch(e){$("asof").textContent="No data yet. Run the “Update data” workflow on GitHub (see README).";}
+}
+async function gdata(){
+  const id=S.idx.groups[S.g].id;
+  if(!S.gd[id]) S.gd[id]=await j("data/"+id+".json");
+  return S.gd[id];
+}
+async function render(){
+  const g=S.idx.groups[S.g], gd=await gdata();
+  if(S.pair.some(i=>i>=g.funds.length)) S.pair=[0,1];
+  $("asof").textContent="Prices as of "+S.ret.asof+" close · holdings updated "+gd.updated;
+  // banners
+  let b="";
+  if(S.status){
+    if(S.status.sample) b+='<div class="note"><b>Sample data.</b> These numbers are made up to show the layout. Live data replaces them after the first successful update.</div>';
+    const er=Object.values(S.status.errors||{}).flat();
+    if(er.length) b+='<div class="warn"><b>Data issues (showing last good data):</b><br>'+er.map(e=>"• "+e.replace(/</g,"&lt;")).join("<br>")+"</div>";
+  }
+  $("banners").innerHTML=b;
+  $("groups").innerHTML=S.idx.groups.map((x,i)=>`<button class="chip ${i==S.g?"on":""}" data-g="${i}">${x.name}</button>`).join("");
+  $("periods").innerHTML=P.map((x,i)=>`<button class="${i==S.p?"on":""}" data-p="${i}">${x}</button>`).join("");
+  $("funds").innerHTML=g.funds.map((t,i)=>{const r=S.ret.funds[t]?.[S.p];
+    return `<div class="fund ${S.pair.includes(i)?"sel":""}" data-f="${i}"><b>${t}</b><span class="${cls(r)}">${fmt(r)}</span></div>`}).join("");
+  analyze(g,gd);
+}
+function analyze(g,gd){
+  const [ia,ib]=S.pair, A=g.funds[ia], B=g.funds[ib], p=S.p;
+  const wa=Object.fromEntries(gd.funds[A]), wb=Object.fromEntries(gd.funds[B]);
+  const ra=S.ret.funds[A]?.[p], rb=S.ret.funds[B]?.[p];
+  if(ra==null||rb==null){$("gapcard").innerHTML="<h2>No return data for this period yet.</h2>";return;}
+  const gap=ra-rb, rows=[], cells=Array.from({length:10},()=>({c:0,w:0,n:0}));
+  let explained=0, unpriced=0;
+  for(const s of new Set([...Object.keys(wa),...Object.keys(wb)])){
+    const d=((wa[s]||0)-(wb[s]||0)), r=S.ret.stocks[s]?.[p], m=gd.meta[s]||[s,-1];
+    const ci=m[1]<0?9:m[1];
+    cells[ci].w+=d*100;
+    if(r==null){unpriced+=Math.abs(d); continue;}
+    const c=d*(r-rb);
+    explained+=c; cells[ci].c+=c; cells[ci].n++;
+    rows.push({s,name:m[0],ci,wa:(wa[s]||0)*100,wb:(wb[s]||0)*100,d:d*100,r,c});
+  }
+  const resid=gap-explained;
+  const top=rows.slice().sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
+  const top10=top.slice(0,10).reduce((a,x)=>a+x.c,0);
+  $("gapcard").innerHTML=`<div class="sub">${A} vs ${B} · ${P[p]}</div>
+    <div class="gap"><span class="${cls(gap)}">${pp(gap)} pts</span> <span class="sub" style="font-weight:400">(${fmt(ra)} vs ${fmt(rb)})</span></div>
+    <div class="bridge"><span>Top 10 stocks <b class="${cls(top10)}">${pp(top10)}</b></span>
+    <span>All other stocks <b class="${cls(explained-top10)}">${pp(explained-top10)}</b></span>
+    <span title="Fees, cash, holdings not tracked, rebalancing and timing differences, trading price vs NAV">Unexplained <b class="${cls(resid)}">${pp(resid)}</b></span></div>`;
+  // box
+  let h='<div></div>'+STY.map(x=>`<div class="h">${x}</div>`).join("");
+  const mx=Math.max(0.001,...cells.map(c=>Math.abs(c.c)));
+  for(let r=0;r<3;r++){h+=`<div class="h">${SIZE[r]}</div>`;
+    for(let c=0;c<3;c++){const k=r*3+c,x=cells[k],a=Math.min(.75,Math.abs(x.c)/mx*.75),col=x.c>=0?"var(--posbg)":"var(--negbg)";
+      h+=`<div class="cell ${S.cell===k?"sel":""}" data-c="${k}" style="background:rgba(${col},${a.toFixed(2)})"><div class="c">${pp(x.c)}</div><div class="w">${pp(x.w)}% weight</div></div>`;}}
+  $("box").innerHTML=h;
+  if(cells[9].n||cells[9].w) $("box").insertAdjacentHTML("beforeend",`<div class="h">Other</div><div class="cell ${S.cell===9?"sel":""}" data-c="9" style="grid-column:2/5;min-height:0"><span class="c" style="font-size:14px">${pp(cells[9].c)}</span> <span class="w">${pp(cells[9].w)}% weight · stocks without size/style data</span></div>`);
+  // table
+  const list=(S.cell==null?top:top.filter(x=>x.ci===S.cell)).slice(0,S.cell==null?15:25);
+  const m2=Math.max(0.0001,...list.map(x=>Math.abs(x.c)));
+  $("tt").textContent=S.cell==null?"Stocks that moved the gap most":`Biggest movers in ${S.cell==9?"Other":SIZE[Math.floor(S.cell/3)]+" "+STY[S.cell%3]}`;
+  $("tbl").innerHTML=`<tr><th>Stock</th><th>${A}</th><th>${B}</th><th>Wt diff</th><th>Return</th><th>Impact (pts)</th><th></th></tr>`+
+   list.map(x=>`<tr><td title="${x.name.replace(/"/g,"")}">${x.s}</td><td>${x.wa.toFixed(2)}%</td><td>${x.wb.toFixed(2)}%</td><td>${pp(x.d)}</td><td class="${cls(x.r)}">${fmt(x.r)}</td><td class="${cls(x.c)}"><b>${pp(x.c)}</b></td>
+   <td><div class="bar"><i style="background:var(--${x.c>=0?"pos":"neg"});${x.c>=0?"left:50%":"right:50%"};width:${(Math.abs(x.c)/m2*50).toFixed(1)}%"></i></div></td></tr>`).join("")||"<tr><td>No stocks</td></tr>";
+  $("foot").textContent=unpriced>0.002?`Stocks without price data (${(unpriced*50).toFixed(1)}% of holdings difference) are in "Unexplained".`:"";
+}
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-g],[data-p],[data-f],[data-c]"); if(!t) return;
+  const d=t.dataset;
+  if(d.g!=null){S.g=+d.g;S.pair=[0,1];S.cell=null}
+  if(d.p!=null) S.p=+d.p;
+  if(d.f!=null){const i=+d.f; if(!S.pair.includes(i)) S.pair=[S.pair[1],i]; else if(S.pair[0]!==i) S.pair=[i,S.pair[0]===i?S.pair[1]:S.pair[0]]}
+  if(d.c!=null) S.cell=S.cell===+d.c?null:+d.c;
+  save(); await render();
+});
+init();
+</script>
+</body>
+</html>
