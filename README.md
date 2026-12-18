@@ -24,5 +24,5 @@ Vanguard funds are fetched automatically. For Avantis/Dimensional funds, paste t
 Edit `config.json` (append a ticker to a group, add a group, or set `"enabled": false`). The page picks it up.
 
 ## Rollback
-Every change to `main` is made by merging a branch, with a tag `rollback/<timestamp>` placed on `main` just before.
-To undo recent pushes: **Actions > Rollback > Run workflow**, enter a tag. It adds a revert commit back to that tag (history kept).
+Every change to `main` is made by merging a branch, with a `rollback/<timestamp>` branch pointing at `main` just before the merge.
+To undo recent pushes: **Actions > Rollback > Run workflow**, enter a rollback point (e.g. `rollback/20261218-2102`). It adds revert commits back to that point (history kept).

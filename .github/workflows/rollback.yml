@@ -1,23 +1,25 @@
 name: Rollback
-# Undoes everything on main since a chosen rollback tag, by adding a revert commit (history is kept).
+# Undoes everything on main since a chosen rollback point (a rollback/... branch or tag) by adding revert commits. History is kept.
 on:
   workflow_dispatch:
     inputs:
-      tag:
-        description: "Rollback tag to return to (e.g. rollback/20261218-1030). See the Tags page."
+      point:
+        description: "Rollback point, e.g. rollback/20261218-2102 (see the branch list)"
         required: true
 permissions:
   contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
+    env:
+      POINT: ${{ inputs.point }}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rev-parse "refs/tags/${{ inputs.tag }}" >/dev/null
-          git revert --no-commit "${{ inputs.tag }}..HEAD" || git revert --no-commit -m 1 "${{ inputs.tag }}..HEAD"
-          git commit -m "Rollback to ${{ inputs.tag }}"
+          SHA=$(git rev-parse -q --verify "refs/tags/$POINT" || git rev-parse -q --verify "origin/$POINT") || { echo "No such rollback point"; exit 1; }
+          git revert --no-commit "$SHA..HEAD" || { git revert --abort; git revert --no-commit -m 1 "$SHA..HEAD"; }
+          git commit -m "Rollback to $POINT"
           git push
