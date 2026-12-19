@@ -1,23 +1,28 @@
-import re, urllib.request, urllib.error, os
-UA = "Mozilla/5.0 (compatible; fund-tilt-tracker/1.0)"
-U = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/114/?type=etf"
+import re, sys, os, urllib.request, urllib.error, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fetch_holdings as f
 out = []
-def get(u):
+try:
+    rows = f.avantis(114)
+    tot = sum(r["weight"] for r in rows)
+    out.append("AVUS via avantis(114): %d holdings, total MV %.0f" % (len(rows), tot))
+    for r in sorted(rows, key=lambda r: -r["weight"])[:6]:
+        out.append("   %-7s %-34s %.3f%% %s" % (r["ticker"], r["name"][:34], r["weight"] / tot * 100, r["country"]))
+    out.append("   countries: %s" % sorted({r["country"] for r in rows}))
+except Exception as e:
+    out.append("AVUS parse FAILED: %s" % e)
+out.append("--- page titles for ids 1..200 (head only)")
+for i in range(1, 201):
+    u = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/%d/?type=etf" % i
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30) as x:
-            return x.status, x.headers.get("Content-Type"), x.read().decode("utf-8", "replace")
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": f.UA}), timeout=30) as x:
+            head = x.read(40000).decode("utf-8", "replace")
+        m = re.search(r"<title>(.*?)</title>", head, re.S)
+        out.append("%d: %s" % (i, re.sub(r"\s+", " ", m.group(1))[:90] if m else "(no title)"))
     except urllib.error.HTTPError as e:
-        return e.code, e.headers.get("Content-Type"), ""
+        out.append("%d: HTTP %d" % (i, e.code))
     except Exception as e:
-        return 0, str(e)[:100], ""
-st, ct, t = get(U)
-out.append("%s %s %d chars; <tr rows %d" % (st, ct, len(t), len(re.findall(r"<tr", t))))
-for kw in ("csv", "download", "xls", "export"):
-    ms = list(re.finditer(kw, t, re.I))
-    out.append("-- '%s': %d hits" % (kw, len(ms)))
-    for m in ms[:6]:
-        out.append("   ..." + re.sub(r"\s+", " ", t[max(0, m.start()-150):m.end()+200]) + "...")
-out.append("-- urls ending csv/xlsx or under /download|/export: %s" % sorted(set(re.findall(r"[\"'(]([^\"'()\s<>]+(?:\.csv|\.xlsx?|/download[^\"'()\s<>]*|/export[^\"'()\s<>]*))", t, re.I)))[:30])
-out.append("-- first table row sample: " + re.sub(r"\s+", " ", " ".join(re.findall(r"<tr.*?</tr>", t, re.S)[1:2]))[:600])
+        out.append("%d: err %s" % (i, str(e)[:50]))
+    time.sleep(0.15)
 os.makedirs("data", exist_ok=True)
-open("data/probe.txt", "w").write("\n".join(out)); print("\n".join(out)[:2500])
+open("data/probe.txt", "w").write("\n".join(out)); print("\n".join(out)[:1500])
