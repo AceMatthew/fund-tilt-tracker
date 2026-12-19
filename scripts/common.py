@@ -88,7 +88,7 @@ SUFFIX = {
 
 
 def ysym(ticker, country="", us=False):
-    t = str(ticker).strip().upper().replace(" ", "-")
+    t = str(ticker).strip().upper().replace(" ", "-").rstrip(".")
     if us:
         return t.replace(".", "-")
     if re.search(r"\.[A-Z]{1,3}$", t):
@@ -96,7 +96,11 @@ def ysym(ticker, country="", us=False):
     c = (country or "").strip().lower()
     if c in ("china", "china a"):
         d = re.sub(r"\D", "", t)
-        return d + (".SS" if d.startswith("6") else ".SZ") if d else t
+        if not d:
+            return t
+        if len(d) <= 5:  # Hong Kong-listed H-share / red chip
+            return d.zfill(4) + ".HK"
+        return d + (".SS" if d.startswith(("6", "9")) else ".SZ")
     suf = SUFFIX.get(c)
     if not suf:
         return t

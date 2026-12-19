@@ -77,7 +77,7 @@ ISO = {"JP":"Japan","GB":"United Kingdom","CA":"Canada","AU":"Australia","DE":"G
        "NL":"Netherlands","SE":"Sweden","DK":"Denmark","HK":"Hong Kong","KR":"South Korea","TW":"Taiwan","IN":"India",
        "IT":"Italy","ES":"Spain","SG":"Singapore","NO":"Norway","FI":"Finland","BE":"Belgium","IE":"Ireland","IL":"Israel",
        "BR":"Brazil","ZA":"South Africa","MX":"Mexico","NZ":"New Zealand","AT":"Austria","PT":"Portugal","PL":"Poland",
-       "TH":"Thailand","MY":"Malaysia","ID":"Indonesia","SA":"Saudi Arabia","CN":"China"}
+       "JE":"United Kingdom","GG":"United Kingdom","IM":"United Kingdom","TH":"Thailand","MY":"Malaysia","ID":"Indonesia","SA":"Saudi Arabia","CN":"China"}
 
 
 def vanguard(t):
@@ -92,8 +92,9 @@ def vanguard(t):
         tk = pick(x, ["ticker", "symbol"])
         if w and w > 0 and tk:
             isin = str(pick(x, ["isin"]) or "")
+            hk = isin[:2].upper() in ("KY", "BM", "VG") and str(tk).isdigit() and len(str(tk)) <= 5
             out.append({"ticker": str(tk), "name": str(pick(x, ["longName", "shortName", "name"]) or ""),
-                        "weight": w, "country": ISO.get(isin[:2].upper(), "")})
+                        "weight": w, "country": "Hong Kong" if hk else ISO.get(isin[:2].upper(), "")})
     if not out:
         raise ValueError("Vanguard response had no usable holdings")
     return out
