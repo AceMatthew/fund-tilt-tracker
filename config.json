@@ -1,17 +1,56 @@
 {
   "_help": "To add a fund: append its ticker to a group's 'funds' list and add a source below. To add a group: copy a group block. Set enabled:false to hide a group. Funds in a group are compared against each other; the first fund listed is the reference.",
   "groups": [
-    {"id": "us", "name": "US", "us": true, "enabled": true, "funds": ["VTI", "AVUS", "DFUS"]},
-    {"id": "intl", "name": "International", "us": false, "enabled": true, "funds": ["VXUS", "AVDE", "DFAI"]}
+    {
+      "id": "us",
+      "name": "US",
+      "us": true,
+      "enabled": true,
+      "funds": [
+        "VTI",
+        "AVUS",
+        "DFUS"
+      ]
+    },
+    {
+      "id": "intl",
+      "name": "International",
+      "us": false,
+      "enabled": true,
+      "funds": [
+        "VXUS",
+        "AVDE",
+        "DFAI"
+      ]
+    }
   ],
   "sources": {
-    "_help": "type 'vanguard' uses Vanguard's holdings endpoint. type 'csv' downloads 'url' (put the fund page's 'download holdings' link there). A file at data/manual/<TICKER>.csv always wins over any URL.",
-    "VTI": {"type": "vanguard"},
-    "VXUS": {"type": "vanguard"},
-    "AVUS": {"type": "csv", "url": ""},
-    "AVDE": {"type": "csv", "url": ""},
-    "DFUS": {"type": "csv", "url": ""},
-    "DFAI": {"type": "csv", "url": ""}
+    "_help": "type 'vanguard' and 'avantis' (page id) are fetched automatically. type 'csv' downloads 'url'. A file at data/manual/<TICKER>.csv always wins.",
+    "VTI": {
+      "type": "vanguard"
+    },
+    "VXUS": {
+      "type": "vanguard"
+    },
+    "AVUS": {
+      "type": "avantis",
+      "id": 114
+    },
+    "AVDE": {
+      "type": "avantis",
+      "id": 116
+    },
+    "DFUS": {
+      "type": "csv",
+      "url": ""
+    },
+    "DFAI": {
+      "type": "csv",
+      "url": ""
+    }
   },
-  "holdings": {"max_per_fund": 1200, "cumulative_cutoff": 0.98}
+  "holdings": {
+    "max_per_fund": 1200,
+    "cumulative_cutoff": 0.98
+  }
 }
