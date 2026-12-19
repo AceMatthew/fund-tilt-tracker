@@ -100,7 +100,7 @@ def build(g):
     meta = {s: [names[s], cell.get(s, -1)] for s in syms}
     funds = {t: [[s, w] for s, _, w in h["rows"]] for t, h in holds.items()}
     write_json(os.path.join(DATA, g["id"] + ".json"),
-               {"updated": max(h["fetched"] for h in holds.values()), "funds": funds, "meta": meta})
+               {"updated": max(h["fetched"] for h in holds.values()), "asofs": {t: h.get("asof") or h["fetched"] for t, h in holds.items()}, "funds": funds, "meta": meta})
     unclassified = sum(1 for s in syms if s not in cell)
     print(g["id"], len(syms), "stocks;", unclassified, "unclassified")
     return ["%s: %d of %d stocks had no market data (shown as 'other')" % (g["id"], unclassified, len(syms))] if unclassified > len(syms) * .2 else []

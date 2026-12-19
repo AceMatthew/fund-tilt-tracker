@@ -69,7 +69,7 @@ footer{color:var(--mute);font-size:12px;margin:16px 0 40px}
   </div>
   <div class="card">
     <h2 id="tt">Stocks that moved the gap most</h2>
-    <div class="sub" style="margin-bottom:6px">Impact = (start-of-period weight in first fund − weight in second) × (stock return − second fund's return). Weights are today's, backed out to the period start. Small weight differences don't show up here, however big the move.</div>
+    <div class="sub" style="margin-bottom:6px">Impact = (start-of-period weight in first fund − weight in second) × (stock return − second fund's return). Weights are the latest holdings, adjusted back to the period start. Foreign stocks are in USD. Small weight differences don't show up here, however big the move.</div>
     <div class="scroll"><table class="tbl" id="tbl"></table></div>
   </div>
   <footer id="foot"></footer>
@@ -119,8 +119,11 @@ async function render(){
 }
 function analyze(g,gd){
   const [ia,ib]=S.pair, A=g.funds[ia], B=g.funds[ib], p=S.p;
-  // Today's weights already reflect past winners, so back them out to the start of the period (buy-and-hold approximation).
-  const start=f=>{const o={};let t=0;for(const [s,w] of gd.funds[f]){const r=S.ret.stocks[s]?.[p];const v=r==null?w:w/(1+r/100);o[s]=v;t+=v}for(const s in o)o[s]/=t;return o};
+  // Holdings are a snapshot (dated per fund). Back them out to the start of the period (buy-and-hold approximation):
+  // start weight ∝ weight × (1 + return from snapshot date to now) / (1 + return over the period).
+  const start=f=>{const o={};let t=0;const sd=S.ret.since?.[gd.asofs?.[f]]||{};
+    for(const [s,w] of gd.funds[f]){const r=S.ret.stocks[s]?.[p];const v=r==null?w:w*(1+(sd[s]||0)/100)/(1+r/100);o[s]=v;t+=v}
+    for(const s in o)o[s]/=t;return o};
   const wa=start(A), wb=start(B);
   const ra=S.ret.funds[A]?.[p], rb=S.ret.funds[B]?.[p];
   if(ra==null||rb==null){$("gapcard").innerHTML="<h2>No return data for this period yet.</h2>";return;}
