@@ -1,21 +1,23 @@
-=== fetch_holdings.py exit=0 13s
-  out| ok VTI 1200 holdings via vanguard
-  out| ok AVUS 999 holdings via avantis page 114
-  out| ok DFUS 983 holdings via dimensional 2026-12-17
-  out| ok DFAI 1197 holdings via dimensional 2026-12-17
+VXUS raw: 6046 bytes, top keys ['response', 'status', 'message', 'name'], size=None, entities=0
+  entities with empty ticker: 0 of 0; with isin: 0
+=== fetch_holdings.py exit=0 7s
+  out| ok VTI 1559 holdings via vanguard
+  out| ok AVUS 1193 holdings via avantis page 114
+  out| ok DFUS 1225 holdings via dimensional 2026-12-17
+  out| ok AVDE 2204 holdings via avantis page 116
+  out| ok DFAI 2254 holdings via dimensional 2026-12-17
   err| note: unmapped exchange codes for DFUS: ['U']
   err| FAILED VXUS Vanguard response had no usable holdings
-  err| FAILED AVDE no source: set a url in config.json or add data/manual/AVDE.csv
   err| note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
-=== build_universe.py exit=0 4s
-  out| us 1418 stocks; 8 unclassified
-  err| FAILED intl no holdings file for: VXUS, AVDE
-=== fetch_returns.py exit=0 24s
-  out| asof 2026-12-18 | 1409 of 1868 stocks priced
+=== build_universe.py exit=0 10s
+  out| us 1786 stocks; 46 unclassified
+  err| FAILED intl no holdings file for: VXUS
+=== fetch_returns.py exit=0 38s
+  out| asof 2026-12-18 | 1740 of 2236 stocks priced
   err| /home/runner/work/fund-tilt-tracker/fund-tilt-tracker/scripts/fetch_returns.py:15: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version.
   err|   pts = [(dt.datetime.utcfromtimestamp(t + off).date().isoformat(), p) for t, p in zip(r["timestamp"], adj) if p]
-STATUS: {"sample": true, "returns_updated": "2026-12-19T05:28Z", "holdings_updated": "2026-12-19T05:28Z", "errors": {"holdings": ["VXUS holdings: Vanguard response had no usable holdings", "AVDE holdings: no source: set a url in config.json or add data/manual/AVDE.csv"], "universe": ["intl universe: no holdings file for: VXUS, AVDE"], "returns": []}, "universe_updated": "2026-12-19T05:28Z"}
+STATUS: {"sample": true, "returns_updated": "2026-12-19T05:30Z", "holdings_updated": "2026-12-19T05:29Z", "errors": {"holdings": ["VXUS holdings: Vanguard response had no usable holdings"], "universe": ["intl universe: no holdings file for: VXUS"], "returns": []}, "universe_updated": "2026-12-19T05:29Z"}
 asof 2026-12-18; funds {"VTI": [1.435, 3.278, 0.089, 8.235, 9.2], "AVUS": [1.373, 2.104, -1.568, 9.736, 10.487], "DFUS": [1.455, 3.305, -0.001, 8.224, 9.284], "VXUS": [-0.105, 0.239, -1.0, 4.752, 6.492], "AVDE": [0.262, -0.685, -2.29, 3.937, 5.435], "DFAI": [0.359, -0.051, -1.549, 5.321, 6.579]}
-stocks priced: 1409 of 1868
-us: updated 2026-12-19, funds {'VTI': 1200, 'AVUS': 999, 'DFUS': 983}, classified 1410/1418
+stocks priced: 1740 of 2236
+us: updated 2026-12-19, funds {'VTI': 1559, 'AVUS': 1193, 'DFUS': 1225}, classified 1740/1786
 intl: updated 2026-12-01, funds {'VXUS': 450, 'AVDE': 450, 'DFAI': 450}, classified 450/450
