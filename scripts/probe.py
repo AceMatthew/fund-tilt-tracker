@@ -1,38 +1,27 @@
-import datetime as dt, gzip, io, urllib.request, urllib.error, os, zipfile
-UA = "Mozilla/5.0 (compatible; fund-tilt-tracker/1.0)"
+import json, os, subprocess, sys, time
+here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 out = []
-def get(u):
+for step in ("fetch_holdings.py", "build_universe.py", "fetch_returns.py"):
+    t0 = time.time()
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=60) as x:
-            return x.status, x.headers.get("Content-Type"), x.read()
-    except urllib.error.HTTPError as e:
-        return e.code, e.headers.get("Content-Type"), b""
-    except Exception as e:
-        return 0, str(e)[:80], b""
-today = dt.date.today()
-for t in ("DFUS", "DFAI"):
-    for k in range(0, 9):
-        d = (today - dt.timedelta(days=k)).strftime("%Y%m%d")
-        u = "https://tools-blob.dimensional.com/etf/%s/%s.csv" % (d, t)
-        st, ct, b = get(u)
-        out.append("%s %s -> %s %s %d bytes" % (t, d, st, ct, len(b)))
-        if st == 200 and b:
-            out.append("  first 40 bytes: %r" % b[:40])
-            raw = b
-            if b[:2] == b"\x1f\x8b": raw = gzip.decompress(b); out.append("  gzip -> %d bytes" % len(raw))
-            elif b[:2] == b"PK":
-                z = zipfile.ZipFile(io.BytesIO(b)); out.append("  zip/xlsx members: %s" % z.namelist()[:8]); raw = b""
-            if raw:
-                for enc in ("utf-8-sig", "utf-16", "cp1252"):
-                    try:
-                        txt = raw.decode(enc); lines = txt.splitlines()
-                        if len(lines) > 3:
-                            out.append("  decoded as %s: %d lines" % (enc, len(lines)))
-                            out += ["  | " + l[:220] for l in lines[:8]]
-                            out += ["  | ..." + l[:220] for l in lines[-3:]]
-                            break
-                    except Exception as e:
-                        out.append("  %s failed: %s" % (enc, str(e)[:60]))
-            break
-os.makedirs("data", exist_ok=True)
-open("data/probe.txt", "w").write("\n".join(out)); print("\n".join(out)[:2500])
+        r = subprocess.run([sys.executable, os.path.join(here, step)], capture_output=True, text=True, timeout=2400, cwd=root)
+        out.append("=== %s exit=%s %.0fs" % (step, r.returncode, time.time() - t0))
+        out += ["  out| " + l[:200] for l in r.stdout.strip().splitlines()[-12:]]
+        out += ["  err| " + l[:200] for l in r.stderr.strip().splitlines()[-12:]]
+    except subprocess.TimeoutExpired:
+        out.append("=== %s TIMED OUT" % step)
+    open(os.path.join(root, "data", "probe.txt"), "w").write("\n".join(out))
+try:
+    st = json.load(open(os.path.join(root, "docs/data/status.json")))
+    out.append("STATUS: " + json.dumps(st)[:1800])
+    rt = json.load(open(os.path.join(root, "docs/data/returns.json")))
+    out.append("asof %s; funds %s" % (rt["asof"], json.dumps(rt["funds"])[:600]))
+    priced = sum(1 for v in rt["stocks"].values() if v[0] is not None)
+    out.append("stocks priced: %d of %d" % (priced, len(rt["stocks"])))
+    for g in ("us", "intl"):
+        d = json.load(open(os.path.join(root, "docs/data/%s.json" % g)))
+        out.append("%s: updated %s, funds %s, classified %d/%d" % (g, d["updated"], {k: len(v) for k, v in d["funds"].items()},
+                   sum(1 for m in d["meta"].values() if m[1] >= 0), len(d["meta"])))
+except Exception as e:
+    out.append("summary failed: %s" % e)
+open(os.path.join(root, "data", "probe.txt"), "w").write("\n".join(out)); print("\n".join(out)[:3000])

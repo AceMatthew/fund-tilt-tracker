@@ -1,6 +1,6 @@
 """Monthly: download each fund's holdings and store a normalized copy in data/holdings/.
 A fund that fails keeps its previous file; the error is shown on the site."""
-import csv, io, os, re, sys
+import csv, datetime as dt, io, os, re, sys, urllib.error
 from common import *
 
 PAT = {
@@ -123,11 +123,61 @@ def avantis(fid):
     return out
 
 
+# Bloomberg exchange code (last token of Dimensional tickers) -> Yahoo suffix
+BBG = {"US": "", "UN": "", "UW": "", "UQ": "", "UA": "", "UP": "", "LN": ".L", "JP": ".T", "JT": ".T", "CT": ".TO", "CN": ".TO",
+       "AU": ".AX", "GR": ".DE", "GY": ".DE", "FP": ".PA", "SW": ".SW", "NA": ".AS", "SS": ".ST", "DC": ".CO", "HK": ".HK",
+       "KS": ".KS", "KP": ".KQ", "TT": ".TW", "TWO": ".TWO", "IM": ".MI", "SM": ".MC", "SP": ".SI", "NO": ".OL", "FH": ".HE",
+       "BB": ".BR", "ID": ".IR", "IT": ".TA", "PL": ".LS", "AV": ".VI", "NZ": ".NZ", "BZ": ".SA", "SJ": ".JO", "MM": ".MX",
+       "PW": ".WA", "TB": ".BK", "MK": ".KL", "IJ": ".JK", "IN": ".NS", "IB": ".NS", "CH": "", "SR": ".SR"}
+
+
+def dimensional(t):
+    """Dimensional publishes a dated CSV per ETF: tools-blob.dimensional.com/etf/YYYYMMDD/TICKER.csv"""
+    raw = asof = None
+    for k in range(0, 12):
+        d = dt.date.today() - dt.timedelta(days=k)
+        try:
+            raw = get("https://tools-blob.dimensional.com/etf/%s/%s.csv" % (d.strftime("%Y%m%d"), t), tries=1).decode("utf-8-sig", "replace")
+            asof = d.isoformat()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 404):
+                raise
+    if raw is None:
+        raise ValueError("no Dimensional file found for %s in the last 12 days" % t)
+    out, unknown = [], set()
+    for r in csv.DictReader(io.StringIO(raw)):
+        tk = (r.get("ticker") or "").strip()
+        w = num(r.get("market_value") or "") or num(r.get("weight") or "")
+        if " " not in tk or not w or w <= 0 or SKIP.search(r.get("description") or ""):
+            continue
+        sym, code = tk.rsplit(" ", 1)
+        sym = sym.strip().rstrip("/").replace("/", "-").replace(" ", "-")
+        isin = (r.get("isin") or "").strip()
+        country = ISO.get(isin[:2].upper(), "")
+        if code in BBG:
+            if BBG[code] == ".HK" and sym.isdigit():
+                sym = sym.zfill(4)
+            sym += BBG[code]
+            country = ""
+        else:
+            unknown.add(code)
+        out.append({"ticker": sym, "name": (r.get("description") or "").strip(), "weight": w, "country": country})
+    if len(out) < 50:
+        raise ValueError("Dimensional %s: only %d holdings parsed" % (t, len(out)))
+    if unknown:
+        print("note: unmapped exchange codes for %s: %s" % (t, sorted(unknown)), file=sys.stderr)
+    return out, asof
+
+
 def load(t, src):
     mp = os.path.join(MANUAL, t + ".csv")
     if os.path.exists(mp):
         with open(mp, encoding="utf-8-sig", errors="replace") as f:
             return parse_csv(f.read()), "manual file"
+    if src.get("type") == "dimensional":
+        rows, asof = dimensional(t)
+        return rows, "dimensional %s" % asof
     if src.get("type") == "avantis":
         return avantis(src["id"]), "avantis page %s" % src["id"]
     if src.get("type") == "vanguard":

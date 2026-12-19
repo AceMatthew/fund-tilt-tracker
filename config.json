@@ -25,7 +25,7 @@
     }
   ],
   "sources": {
-    "_help": "type 'vanguard' uses Vanguard's holdings endpoint. type 'csv' downloads 'url' (put the fund page's 'download holdings' link there). A file at data/manual/<TICKER>.csv always wins over any URL.",
+    "_help": "type 'vanguard', 'avantis' (page id) and 'dimensional' are fetched automatically. type 'csv' downloads 'url'. A file at data/manual/<TICKER>.csv always wins.",
     "VTI": {
       "type": "vanguard"
     },
@@ -41,12 +41,10 @@
       "url": ""
     },
     "DFUS": {
-      "type": "csv",
-      "url": ""
+      "type": "dimensional"
     },
     "DFAI": {
-      "type": "csv",
-      "url": ""
+      "type": "dimensional"
     }
   },
   "holdings": {
