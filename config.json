@@ -25,7 +25,7 @@
     }
   ],
   "sources": {
-    "_help": "type 'vanguard' and 'avantis' (page id) are fetched automatically. type 'csv' downloads 'url'. A file at data/manual/<TICKER>.csv always wins.",
+    "_help": "type 'vanguard', 'avantis' (page id) and 'dimensional' are fetched automatically. type 'csv' downloads 'url'. A file at data/manual/<TICKER>.csv always wins.",
     "VTI": {
       "type": "vanguard"
     },
@@ -41,16 +41,14 @@
       "id": 116
     },
     "DFUS": {
-      "type": "csv",
-      "url": ""
+      "type": "dimensional"
     },
     "DFAI": {
-      "type": "csv",
-      "url": ""
+      "type": "dimensional"
     }
   },
   "holdings": {
-    "max_per_fund": 1200,
-    "cumulative_cutoff": 0.98
+    "max_per_fund": 2500,
+    "cumulative_cutoff": 0.99
   }
 }
