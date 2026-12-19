@@ -12,7 +12,7 @@ def series(sym):
     r = jget(url)["chart"]["result"][0]
     adj = ((r["indicators"].get("adjclose") or [{}])[0].get("adjclose")) or r["indicators"]["quote"][0]["close"]
     off = r["meta"].get("gmtoffset", 0)
-    pts = [(dt.datetime.utcfromtimestamp(t + off).date().isoformat(), p) for t, p in zip(r["timestamp"], adj) if p]
+    pts = [(dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date().isoformat(), p) for t, p in zip(r["timestamp"], adj) if p]
     return [d for d, _ in pts], [p for _, p in pts]
 
 
@@ -43,11 +43,15 @@ def main():
     bench = funds[0]
     errors = []
 
+    ALT = {".TW": ".TWO", ".TWO": ".TW", ".SZ": ".SS", ".SS": ".SZ"}
+
     def fetch(s):
-        try:
-            return s, series(s)
-        except Exception:
-            return s, None
+        for cand in [s] + [s[:-len(k)] + v for k, v in ALT.items() if s.endswith(k)][:1]:
+            try:
+                return s, series(cand)
+            except Exception:
+                pass
+        return s, None
 
     with ThreadPoolExecutor(8) as ex:
         fs = dict(ex.map(fetch, funds))
