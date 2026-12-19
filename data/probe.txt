@@ -1,16 +1,56 @@
-/vmf/api/VXUS/portfolio-holding/stock.json?start=1&count=20000 -> 200 6046 bytes keys=['response', 'status', 'message', 'name'] entities=0
-   head: {"response": "error calling https://irr-investment-retail-rest-external.ecs.us-east-1.retp.c1.vanguard.com/VXUS/portfolio-holding/stock - <html>\n<head>\n\t<!-- <meta http-equiv=\"refresh\" content=\"0; url=https://investor.vanguard.com/error\" /> -->\n\t<!--WebServer Error Page-->\n\t\t<script src=\"https://static.vgcontent.info/web/common/rest/1.1.0/rest.js\"> </script>\n\t\t<script src=\"/static/global/utilities/1.0.0/cookie.js\"> </script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/utilities/1.0.0/ps.js\"></script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/
-/vmf/api/vxus/portfolio-holding/stock.json?start=1&count=20000 -> 200 3063722 bytes keys=['size', 'asOfDate', 'self', 'fund'] entities=8841
-   head: {"size": 8841, "asOfDate": "2026-11-30T00:00:00-05:00", "self": {"type": "application/xml,application/json", "href": "http://api.vanguard.com/rs/ire/01/ind/fund/vxus/portfolio-holding/stock?start=1&count=20000", "ref": "self"}, "fund": {"entity": [{"type": "portfolioHolding", "asOfDate": "2026-11-30T00:00:00-05:00", "longName": "Taiwan Semiconductor Manufacturing Co. Ltd.", "shortName": "TSMC", "sharesHeld": "362468101", "marketValue": 25172750714.52, "ticker": "2330", "isin": "TW0002330008", "percentWeight": "3.99", "notionalValue": "0", "secMainType": "", "secSubType": "", "holdingType": "",
-/vmf/api/VXUS/portfolio-holding/stock.json -> 200 6046 bytes keys=['response', 'status', 'message', 'name'] entities=0
-   head: {"response": "error calling https://irr-investment-retail-rest-external.ecs.us-east-1.retp.c1.vanguard.com/VXUS/portfolio-holding/stock - <html>\n<head>\n\t<!-- <meta http-equiv=\"refresh\" content=\"0; url=https://investor.vanguard.com/error\" /> -->\n\t<!--WebServer Error Page-->\n\t\t<script src=\"https://static.vgcontent.info/web/common/rest/1.1.0/rest.js\"> </script>\n\t\t<script src=\"/static/global/utilities/1.0.0/cookie.js\"> </script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/utilities/1.0.0/ps.js\"></script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/
-/vmf/api/VXUS/portfolio-holding/stock.json?start=1&count=500 -> 200 6046 bytes keys=['response', 'status', 'message', 'name'] entities=0
-   head: {"response": "error calling https://irr-investment-retail-rest-external.ecs.us-east-1.retp.c1.vanguard.com/VXUS/portfolio-holding/stock - <html>\n<head>\n\t<!-- <meta http-equiv=\"refresh\" content=\"0; url=https://investor.vanguard.com/error\" /> -->\n\t<!--WebServer Error Page-->\n\t\t<script src=\"https://static.vgcontent.info/web/common/rest/1.1.0/rest.js\"> </script>\n\t\t<script src=\"/static/global/utilities/1.0.0/cookie.js\"> </script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/utilities/1.0.0/ps.js\"></script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/
-/investment-products/etfs/profile/api/VXUS/portfolio-holding/stock -> 404 72273 bytes non-json: <!DOCTYPE HTML> <html lang="en"> <head> <meta charset="UTF-8"/> <meta name="viewport" content="width=device-width, initial-scale=1"/> <meta name="robots" content="noindex"/> <meta http-equiv="X-UA-Compatible" content="IE=edge"/> <style> [organism]:not(:defined), pips-v1-actioncard:not(:defined), pips-v1-article-herospot:not(:defined), pips-v1-call-to-action:not(:defined), pips-v2-call-to-action:not(:defined), pips-v1-calloutcard:not(:defined), pips-v1-content:not(:defined), pips-v2-contentside:n
-/vmf/api/VTI/portfolio-holding/stock.json?start=1&count=5 -> 200 2119 bytes keys=['size', 'asOfDate', 'self', 'next', 'fund'] entities=5
-   head: {"size": 3448, "asOfDate": "2026-11-30T00:00:00-05:00", "self": {"type": "application/xml,application/json", "href": "http://api.vanguard.com/rs/ire/01/ind/fund/VTI/portfolio-holding/stock?start=1&count=5", "ref": "self"}, "next": {"type": "application/xml,application/json", "href": "http://api.vanguard.com/rs/ire/01/ind/fund/VTI/portfolio-holding/stock?start=6&count=5", "ref": "next"}, "fund": {"entity": [{"type": "portfolioHolding", "asOfDate": "2026-11-30T00:00:00-05:00", "longName": "Apple Inc.", "shortName": "APPLE INC", "sharesHeld": "366575332", "marketValue": 129767667528, "ticker": "A
-STATUS: {"sample": true, "returns_updated": "2026-12-19T01:27Z", "holdings_updated": "2026-12-18T21:04Z", "errors": {"holdings": ["VTI holdings: HTTP Error 404: Not Found", "AVUS holdings: no source: set a url in config.json or add data/manual/AVUS.csv", "DFUS holdings: no source: set a url in config.json or add data/manual/DFUS.csv", "VXUS holdings: HTTP Error 404: Not Found", "AVDE holdings: no source: set a url in config.json or add data/manual/AVDE.csv", "DFAI holdings: no source: set a url in config.json or add data/manual/DFAI.csv"], "universe": ["us universe: no holdings file for: VTI, AVUS, DFUS", "intl universe: no holdings file for: VXUS, AVDE, DFAI"], "returns": ["900 of 900 stocks had no price data (check symbol mapping)"]}, "universe_updated": "2026-12-18T21:04Z"}
-asof 2026-12-17; funds {"VTI": [3.167, 2.078, -1.521, 6.704, 8.482], "AVUS": [2.851, 0.67, -3.175, 8.249, 9.792], "DFUS": [3.174, 2.101, -1.62, 6.671, 8.589], "VXUS": [2.106, 0.512, -1.972, 4.862, 7.472], "AVDE": [1.76, -1.097, -3.842, 3.665, 5.746], "DFAI": [1.694, -0.483, -3.206, 4.945, 6.851]}
-stocks priced: 0 of 900
-us: updated 2026-12-01, funds {'VTI': 450, 'AVUS': 450, 'DFUS': 450}, classified 450/450
-intl: updated 2026-12-01, funds {'VXUS': 450, 'AVDE': 450, 'DFAI': 450}, classified 450/450
+stooq aapl.us  ERR <urlopen error timed out>
+stooq bp.uk    ERR <urlopen error timed out>
+stooq 7203.jp  ERR <urlopen error timed out>
+stooq 0700.hk  ERR <urlopen error timed out>
+stooq sap.de   ERR <urlopen error timed out>
+stooq nesn.ch  ERR <urlopen error timed out>
+stooq asml.nl  ERR <urlopen error timed out>
+stooq bhp.au   ERR <urlopen error timed out>
+stooq shop.ca  ERR <urlopen error timed out>
+stooq 1155.my  ERR <urlopen error timed out>
+stooq 2330.tw  ERR <urlopen error timed out>
+=== fetch_holdings.py exit=0 13s
+  | ok DFUS 1224 holdings via dimensional 2026-12-18
+  | ok VXUS 2497 holdings via vanguard
+  | ok AVDE 2204 holdings via avantis page 116
+  | ok DFAI 2250 holdings via dimensional 2026-12-18
+  | note: unmapped exchange codes for DFUS: ['U']
+  | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
+=== build_universe.py exit=0 16s
+  | us 1785 stocks; 44 unclassified
+  | intl 4051 stocks; 539 unclassified
+=== fetch_returns.py exit=0 65s
+  | asof 2026-12-18 | 5297 of 5830 stocks priced | currencies 24 | since dates ['2026-11-30']
+  |   File "/usr/lib/python3.14/http/client.py", line 450, in flush
+  |     self.fp.flush()
+  | ValueError: I/O operation on closed file.
+=== resolve_symbols.py exit=0 5s
+  | unpriced holdings with ISIN to resolve: 60
+  | resolved by Yahoo search: 50
+  | resolved by OpenFIGI: 1
+mapped 51, failed 9
+  map NL0000235190 -> AIR.PA (yahoo-search)
+  map NL0010832176 -> ARGX.BR (yahoo-search)
+  map GB00BD6K4575 -> CPG.L (yahoo-search)
+  map NL0011585146 -> RACE.MI (yahoo-search)
+  map KW0EQ0100085 -> KFH.KW (yahoo-search)
+  map NL0015001FS8 -> FER.MC (yahoo-search)
+  map CH1391448177 -> 6160.HK (yahoo-search)
+  map NL0000226223 -> STMPA.PA (yahoo-search)
+  map HU0000061726 -> OTP.BD (yahoo-search)
+  map CA8787422044 -> TECK-B.TO (yahoo-search)
+  map KW0EQ0100010 -> NBK.KW (yahoo-search)
+  map AEE000301011 -> EMAAR.AE (yahoo-search)
+  map QA0006929895 -> QNBK.QA (yahoo-search)
+  map CA0977518616 -> BBD-B.TO (yahoo-search)
+  map MYL1155OO000 -> 1155.KL (yahoo-search)
+  map AEE000801010 -> EMIRATESNBD.AE (yahoo-search)
+  map MYL1295OO004 -> 1295.KL (yahoo-search)
+  map LU2237380790 -> ALE.WA (yahoo-search)
+  map NL0006294274 -> ENX.PA (yahoo-search)
+  map TH0528A10Z14 -> DLS.F (yahoo-search)
+  map MYL1023OO000 -> 1023.KL (yahoo-search)
+  map CA12532H1047 -> GIB-A.TO (yahoo-search)
+  map NO0013536151 -> KOG.OL (yahoo-search)
+  map GRS003003035 -> ETE.AT (yahoo-search)
+  map MYL5347OO009 -> 5347.KL (yahoo-search)
