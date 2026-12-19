@@ -18,7 +18,8 @@ def series(sym):
     off = r["meta"].get("gmtoffset", 0)
     pts = [(dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date().isoformat(), p) for t, p in zip(r["timestamp"], adj) if p]
     cur = r["meta"].get("currency") or "USD"
-    return [d for d, _ in pts], [p for _, p in pts], SUBC.get(cur, cur)
+    names = ("%s %s" % (r["meta"].get("longName") or "", r["meta"].get("shortName") or "")).strip()
+    return [d for d, _ in pts], [p for _, p in pts], SUBC.get(cur, cur), names
 
 
 def back(d, months):

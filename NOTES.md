@@ -33,14 +33,15 @@ Dimensional dated CSV `tools-blob.dimensional.com/etf/YYYYMMDD/TICKER.csv`) -> `
 - Free price APIs (Alpha Vantage 25-100/day, Twelve Data 800/day, Polygon 5/min) are too small for ~5,800 stocks; Yahoo stays primary.
 
 ## Plan: symbol resolver (in progress)
-- [ ] 1. Keep ISIN per holding in `data/holdings/*.json` rows -> `[sym, name, weight, isin]` (update build_universe unpacking).
-- [ ] 2. `scripts/resolve_symbols.py`: for unpriced holdings with ISIN, try Yahoo search by ISIN, then OpenFIGI (free: 25 req/min x10 jobs) ->
+- [x] 1. Keep ISIN per holding in `data/holdings/*.json` rows -> `[sym, name, weight, isin]` (update build_universe unpacking).
+- [x] 2. (written, offline-tested) `scripts/resolve_symbols.py`: for unpriced holdings with ISIN, try Yahoo search by ISIN, then OpenFIGI (free: 25 req/min x10 jobs) ->
         candidate Yahoo symbols (exchCode->suffix); verify via Yahoo chart; cache in `data/symbols.json` {isin: {sym, src, date}} (+ failures, retry after 30 days).
-- [ ] 3. `fetch_holdings.py` applies `data/symbols.json` overrides by ISIN.
-- [ ] 4. Orchestrate in `scripts/run_all.py` (holdings -> universe -> returns -> resolve -> if new mappings, rerun once); point `update-holdings.yml` at it.
+- [x] 3. `fetch_holdings.py` applies `data/symbols.json` overrides by ISIN.
+- [x] 4. Orchestrate in `scripts/run_all.py` (holdings -> universe -> returns -> resolve -> if new mappings, rerun once); point `update-holdings.yml` at it.
 - [ ] 5. Test on runner via probe branch; check unpriced share; merge to main (with rollback branch).
 - [ ] 6. Stooq fallback for anything Yahoo cannot price (first test its coverage: UK/HK/etc.).
 - [ ] 7. Optional: 1D alignment of Asian stocks to next US day; NAV snapshots.
 
 ## Log
 - 2026-12-19: notes file created; plan above agreed with user. Rollback branches so far: rollback/20261218-2102, 20261219-0503, -0519, -0600, -1551, -1559.
+- 2026-12-19: steps 1-4 coded on branch `feature/symbol-resolver` (NOT yet merged to main). Offline tests pass (fake network). Next: real-network test on probe branch, then merge to main with rollback branch.
