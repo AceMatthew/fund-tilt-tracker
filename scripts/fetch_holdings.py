@@ -73,25 +73,27 @@ def find_list(o):
     return best
 
 
+ISO = {"JP":"Japan","GB":"United Kingdom","CA":"Canada","AU":"Australia","DE":"Germany","FR":"France","CH":"Switzerland",
+       "NL":"Netherlands","SE":"Sweden","DK":"Denmark","HK":"Hong Kong","KR":"South Korea","TW":"Taiwan","IN":"India",
+       "IT":"Italy","ES":"Spain","SG":"Singapore","NO":"Norway","FI":"Finland","BE":"Belgium","IE":"Ireland","IL":"Israel",
+       "BR":"Brazil","ZA":"South Africa","MX":"Mexico","NZ":"New Zealand","AT":"Austria","PT":"Portugal","PL":"Poland",
+       "TH":"Thailand","MY":"Malaysia","ID":"Indonesia","SA":"Saudi Arabia","CN":"China"}
+
+
 def vanguard(t):
-    base = "https://investor.vanguard.com/investment-products/etfs/profile/api/%s/portfolio-holding/stock" % t
+    url = "https://investor.vanguard.com/vmf/api/%s/portfolio-holding/stock.json?start=1&count=20000" % t
     hd = {"Referer": "https://investor.vanguard.com/investment-products/etfs/profile/%s" % t.lower()}
-    items, seen = [], set()
-    for page in range(30):
-        url = base if page == 0 else "%s?start=%d&count=500" % (base, len(items))
-        new = [x for x in find_list(jget(url, headers=hd)) if str(pick(x, ["ticker", "symbol"])) not in seen]
-        if not new:
-            break
-        for x in new:
-            seen.add(str(pick(x, ["ticker", "symbol"])))
-        items += new
+    items = find_list(jget(url, headers=hd))
+    mv = [num(pick(x, ["marketValue"]) or "") for x in items]
+    use_mv = sum(1 for v in mv if v) > len(items) * .9
     out = []
-    for x in items:
-        w = num(pick(x, ["percentWeight", "weight", "pctWeight", "percentOfFund"]) or "")
-        if w and w > 0:
-            out.append({"ticker": str(pick(x, ["ticker", "symbol"])),
-                        "name": str(pick(x, ["longName", "name", "shortName"]) or ""),
-                        "weight": w, "country": str(pick(x, ["country", "countryName"]) or "")})
+    for x, v in zip(items, mv):
+        w = v if use_mv else num(pick(x, ["percentWeight", "weight"]) or "")
+        tk = pick(x, ["ticker", "symbol"])
+        if w and w > 0 and tk:
+            isin = str(pick(x, ["isin"]) or "")
+            out.append({"ticker": str(tk), "name": str(pick(x, ["longName", "shortName", "name"]) or ""),
+                        "weight": w, "country": ISO.get(isin[:2].upper(), "")})
     if not out:
         raise ValueError("Vanguard response had no usable holdings")
     return out
