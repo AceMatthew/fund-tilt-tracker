@@ -1,28 +1,38 @@
-import re, sys, os, urllib.request, urllib.error, time
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import fetch_holdings as f
+import datetime as dt, gzip, io, urllib.request, urllib.error, os, zipfile
+UA = "Mozilla/5.0 (compatible; fund-tilt-tracker/1.0)"
 out = []
-try:
-    rows = f.avantis(114)
-    tot = sum(r["weight"] for r in rows)
-    out.append("AVUS via avantis(114): %d holdings, total MV %.0f" % (len(rows), tot))
-    for r in sorted(rows, key=lambda r: -r["weight"])[:6]:
-        out.append("   %-7s %-34s %.3f%% %s" % (r["ticker"], r["name"][:34], r["weight"] / tot * 100, r["country"]))
-    out.append("   countries: %s" % sorted({r["country"] for r in rows}))
-except Exception as e:
-    out.append("AVUS parse FAILED: %s" % e)
-out.append("--- page titles for ids 1..200 (head only)")
-for i in range(1, 201):
-    u = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/%d/?type=etf" % i
+def get(u):
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": f.UA}), timeout=30) as x:
-            head = x.read(40000).decode("utf-8", "replace")
-        m = re.search(r"<title>(.*?)</title>", head, re.S)
-        out.append("%d: %s" % (i, re.sub(r"\s+", " ", m.group(1))[:90] if m else "(no title)"))
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=60) as x:
+            return x.status, x.headers.get("Content-Type"), x.read()
     except urllib.error.HTTPError as e:
-        out.append("%d: HTTP %d" % (i, e.code))
+        return e.code, e.headers.get("Content-Type"), b""
     except Exception as e:
-        out.append("%d: err %s" % (i, str(e)[:50]))
-    time.sleep(0.15)
+        return 0, str(e)[:80], b""
+today = dt.date.today()
+for t in ("DFUS", "DFAI"):
+    for k in range(0, 9):
+        d = (today - dt.timedelta(days=k)).strftime("%Y%m%d")
+        u = "https://tools-blob.dimensional.com/etf/%s/%s.csv" % (d, t)
+        st, ct, b = get(u)
+        out.append("%s %s -> %s %s %d bytes" % (t, d, st, ct, len(b)))
+        if st == 200 and b:
+            out.append("  first 40 bytes: %r" % b[:40])
+            raw = b
+            if b[:2] == b"\x1f\x8b": raw = gzip.decompress(b); out.append("  gzip -> %d bytes" % len(raw))
+            elif b[:2] == b"PK":
+                z = zipfile.ZipFile(io.BytesIO(b)); out.append("  zip/xlsx members: %s" % z.namelist()[:8]); raw = b""
+            if raw:
+                for enc in ("utf-8-sig", "utf-16", "cp1252"):
+                    try:
+                        txt = raw.decode(enc); lines = txt.splitlines()
+                        if len(lines) > 3:
+                            out.append("  decoded as %s: %d lines" % (enc, len(lines)))
+                            out += ["  | " + l[:220] for l in lines[:8]]
+                            out += ["  | ..." + l[:220] for l in lines[-3:]]
+                            break
+                    except Exception as e:
+                        out.append("  %s failed: %s" % (enc, str(e)[:60]))
+            break
 os.makedirs("data", exist_ok=True)
-open("data/probe.txt", "w").write("\n".join(out)); print("\n".join(out)[:1500])
+open("data/probe.txt", "w").write("\n".join(out)); print("\n".join(out)[:2500])
