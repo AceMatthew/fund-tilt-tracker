@@ -1,23 +1,16 @@
-VXUS raw: 6046 bytes, top keys ['response', 'status', 'message', 'name'], size=None, entities=0
-  entities with empty ticker: 0 of 0; with isin: 0
-=== fetch_holdings.py exit=0 7s
-  out| ok VTI 1559 holdings via vanguard
-  out| ok AVUS 1193 holdings via avantis page 114
-  out| ok DFUS 1225 holdings via dimensional 2026-12-17
-  out| ok AVDE 2204 holdings via avantis page 116
-  out| ok DFAI 2254 holdings via dimensional 2026-12-17
-  err| note: unmapped exchange codes for DFUS: ['U']
-  err| FAILED VXUS Vanguard response had no usable holdings
-  err| note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
-=== build_universe.py exit=0 10s
-  out| us 1786 stocks; 46 unclassified
-  err| FAILED intl no holdings file for: VXUS
-=== fetch_returns.py exit=0 38s
-  out| asof 2026-12-18 | 1740 of 2236 stocks priced
-  err| /home/runner/work/fund-tilt-tracker/fund-tilt-tracker/scripts/fetch_returns.py:15: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version.
-  err|   pts = [(dt.datetime.utcfromtimestamp(t + off).date().isoformat(), p) for t, p in zip(r["timestamp"], adj) if p]
-STATUS: {"sample": true, "returns_updated": "2026-12-19T05:30Z", "holdings_updated": "2026-12-19T05:29Z", "errors": {"holdings": ["VXUS holdings: Vanguard response had no usable holdings"], "universe": ["intl universe: no holdings file for: VXUS"], "returns": []}, "universe_updated": "2026-12-19T05:29Z"}
-asof 2026-12-18; funds {"VTI": [1.435, 3.278, 0.089, 8.235, 9.2], "AVUS": [1.373, 2.104, -1.568, 9.736, 10.487], "DFUS": [1.455, 3.305, -0.001, 8.224, 9.284], "VXUS": [-0.105, 0.239, -1.0, 4.752, 6.492], "AVDE": [0.262, -0.685, -2.29, 3.937, 5.435], "DFAI": [0.359, -0.051, -1.549, 5.321, 6.579]}
-stocks priced: 1740 of 2236
-us: updated 2026-12-19, funds {'VTI': 1559, 'AVUS': 1193, 'DFUS': 1225}, classified 1740/1786
+/vmf/api/VXUS/portfolio-holding/stock.json?start=1&count=20000 -> 200 6046 bytes keys=['response', 'status', 'message', 'name'] entities=0
+   head: {"response": "error calling https://irr-investment-retail-rest-external.ecs.us-east-1.retp.c1.vanguard.com/VXUS/portfolio-holding/stock - <html>\n<head>\n\t<!-- <meta http-equiv=\"refresh\" content=\"0; url=https://investor.vanguard.com/error\" /> -->\n\t<!--WebServer Error Page-->\n\t\t<script src=\"https://static.vgcontent.info/web/common/rest/1.1.0/rest.js\"> </script>\n\t\t<script src=\"/static/global/utilities/1.0.0/cookie.js\"> </script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/utilities/1.0.0/ps.js\"></script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/
+/vmf/api/vxus/portfolio-holding/stock.json?start=1&count=20000 -> 200 3063722 bytes keys=['size', 'asOfDate', 'self', 'fund'] entities=8841
+   head: {"size": 8841, "asOfDate": "2026-11-30T00:00:00-05:00", "self": {"type": "application/xml,application/json", "href": "http://api.vanguard.com/rs/ire/01/ind/fund/vxus/portfolio-holding/stock?start=1&count=20000", "ref": "self"}, "fund": {"entity": [{"type": "portfolioHolding", "asOfDate": "2026-11-30T00:00:00-05:00", "longName": "Taiwan Semiconductor Manufacturing Co. Ltd.", "shortName": "TSMC", "sharesHeld": "362468101", "marketValue": 25172750714.52, "ticker": "2330", "isin": "TW0002330008", "percentWeight": "3.99", "notionalValue": "0", "secMainType": "", "secSubType": "", "holdingType": "",
+/vmf/api/VXUS/portfolio-holding/stock.json -> 200 6046 bytes keys=['response', 'status', 'message', 'name'] entities=0
+   head: {"response": "error calling https://irr-investment-retail-rest-external.ecs.us-east-1.retp.c1.vanguard.com/VXUS/portfolio-holding/stock - <html>\n<head>\n\t<!-- <meta http-equiv=\"refresh\" content=\"0; url=https://investor.vanguard.com/error\" /> -->\n\t<!--WebServer Error Page-->\n\t\t<script src=\"https://static.vgcontent.info/web/common/rest/1.1.0/rest.js\"> </script>\n\t\t<script src=\"/static/global/utilities/1.0.0/cookie.js\"> </script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/utilities/1.0.0/ps.js\"></script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/
+/vmf/api/VXUS/portfolio-holding/stock.json?start=1&count=500 -> 200 6046 bytes keys=['response', 'status', 'message', 'name'] entities=0
+   head: {"response": "error calling https://irr-investment-retail-rest-external.ecs.us-east-1.retp.c1.vanguard.com/VXUS/portfolio-holding/stock - <html>\n<head>\n\t<!-- <meta http-equiv=\"refresh\" content=\"0; url=https://investor.vanguard.com/error\" /> -->\n\t<!--WebServer Error Page-->\n\t\t<script src=\"https://static.vgcontent.info/web/common/rest/1.1.0/rest.js\"> </script>\n\t\t<script src=\"/static/global/utilities/1.0.0/cookie.js\"> </script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/utilities/1.0.0/ps.js\"></script>\n\t\t<script type=\"text/javascript\" src=\"/static/global/
+/investment-products/etfs/profile/api/VXUS/portfolio-holding/stock -> 404 72273 bytes non-json: <!DOCTYPE HTML> <html lang="en"> <head> <meta charset="UTF-8"/> <meta name="viewport" content="width=device-width, initial-scale=1"/> <meta name="robots" content="noindex"/> <meta http-equiv="X-UA-Compatible" content="IE=edge"/> <style> [organism]:not(:defined), pips-v1-actioncard:not(:defined), pips-v1-article-herospot:not(:defined), pips-v1-call-to-action:not(:defined), pips-v2-call-to-action:not(:defined), pips-v1-calloutcard:not(:defined), pips-v1-content:not(:defined), pips-v2-contentside:n
+/vmf/api/VTI/portfolio-holding/stock.json?start=1&count=5 -> 200 2119 bytes keys=['size', 'asOfDate', 'self', 'next', 'fund'] entities=5
+   head: {"size": 3448, "asOfDate": "2026-11-30T00:00:00-05:00", "self": {"type": "application/xml,application/json", "href": "http://api.vanguard.com/rs/ire/01/ind/fund/VTI/portfolio-holding/stock?start=1&count=5", "ref": "self"}, "next": {"type": "application/xml,application/json", "href": "http://api.vanguard.com/rs/ire/01/ind/fund/VTI/portfolio-holding/stock?start=6&count=5", "ref": "next"}, "fund": {"entity": [{"type": "portfolioHolding", "asOfDate": "2026-11-30T00:00:00-05:00", "longName": "Apple Inc.", "shortName": "APPLE INC", "sharesHeld": "366575332", "marketValue": 129767667528, "ticker": "A
+STATUS: {"sample": true, "returns_updated": "2026-12-19T01:27Z", "holdings_updated": "2026-12-18T21:04Z", "errors": {"holdings": ["VTI holdings: HTTP Error 404: Not Found", "AVUS holdings: no source: set a url in config.json or add data/manual/AVUS.csv", "DFUS holdings: no source: set a url in config.json or add data/manual/DFUS.csv", "VXUS holdings: HTTP Error 404: Not Found", "AVDE holdings: no source: set a url in config.json or add data/manual/AVDE.csv", "DFAI holdings: no source: set a url in config.json or add data/manual/DFAI.csv"], "universe": ["us universe: no holdings file for: VTI, AVUS, DFUS", "intl universe: no holdings file for: VXUS, AVDE, DFAI"], "returns": ["900 of 900 stocks had no price data (check symbol mapping)"]}, "universe_updated": "2026-12-18T21:04Z"}
+asof 2026-12-17; funds {"VTI": [3.167, 2.078, -1.521, 6.704, 8.482], "AVUS": [2.851, 0.67, -3.175, 8.249, 9.792], "DFUS": [3.174, 2.101, -1.62, 6.671, 8.589], "VXUS": [2.106, 0.512, -1.972, 4.862, 7.472], "AVDE": [1.76, -1.097, -3.842, 3.665, 5.746], "DFAI": [1.694, -0.483, -3.206, 4.945, 6.851]}
+stocks priced: 0 of 900
+us: updated 2026-12-01, funds {'VTI': 450, 'AVUS': 450, 'DFUS': 450}, classified 450/450
 intl: updated 2026-12-01, funds {'VXUS': 450, 'AVDE': 450, 'DFAI': 450}, classified 450/450
