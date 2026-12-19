@@ -1,6 +1,19 @@
 import json, os, subprocess, sys, time
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 out = []
+import urllib.request
+try:
+    u = "https://investor.vanguard.com/vmf/api/VXUS/portfolio-holding/stock.json?start=1&count=20000"
+    raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; fund-tilt-tracker/1.0)", "Referer": "https://investor.vanguard.com/investment-products/etfs/profile/vxus"}), timeout=60).read()
+    j = json.loads(raw)
+    ent = (j.get("fund") or j).get("entity") or []
+    out.append("VXUS raw: %d bytes, top keys %s, size=%s, entities=%d" % (len(raw), list(j)[:5], j.get("size"), len(ent)))
+    for e in ent[:3] + ent[2000:2002]:
+        out.append("  VXUS entity: " + json.dumps(e)[:420])
+    out.append("  entities with empty ticker: %d of %d; with isin: %d" % (sum(1 for e in ent if not e.get("ticker")), len(ent), sum(1 for e in ent if e.get("isin"))))
+except Exception as e:
+    out.append("VXUS raw failed: %s" % e)
+open(os.path.join(root, "data", "probe.txt"), "w").write("\n".join(out))
 for step in ("fetch_holdings.py", "build_universe.py", "fetch_returns.py"):
     t0 = time.time()
     try:

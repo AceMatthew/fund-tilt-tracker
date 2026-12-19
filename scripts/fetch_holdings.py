@@ -162,6 +162,8 @@ def dimensional(t):
             country = ""
         else:
             unknown.add(code)
+            if len(code) == 1:
+                sym += "-" + code
         out.append({"ticker": sym, "name": (r.get("description") or "").strip(), "weight": w, "country": country})
     if len(out) < 50:
         raise ValueError("Dimensional %s: only %d holdings parsed" % (t, len(out)))
