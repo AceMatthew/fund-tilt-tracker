@@ -1,0 +1,22 @@
+=== https://www.avantisinvestors.com/avantis-investments/avantis-us-equity-etf/ [bot] -> 200 text/html 1169012 bytes final=https://www.avantisinvestors.com/avantis-investments/en-us/avantis-us-equity-etf/
+   /signin/api/auth/status/
+=== https://avantisinvestors.com/avantis-investments/avantis-us-equity-etf [bot] -> 200 text/html 1169012 bytes final=https://www.avantisinvestors.com/avantis-investments/en-us/avantis-us-equity-etf/
+   /signin/api/auth/status/
+=== https://www.avantisinvestors.com/avantis-investments/avantis-international-equity-etf/ [bot] -> 200 text/html 1578050 bytes final=https://www.avantisinvestors.com/avantis-investments/en-us/avantis-international-equity-etf/
+   /signin/api/auth/status/
+=== https://www.avantisinvestors.com/avantis-investments/?t=documents&type=Mutual+Fund&type=ETF [bot] -> 308 None 0 bytes final=https://www.avantisinvestors.com/avantis-investments/?t=documents&type=Mutual+Fund&type=ETF
+   body: 
+=== https://www.avantisinvestors.com/avantis-investments/?t=documents&type=Mutual+Fund&type=ETF [browser] -> 308 None 0 bytes final=https://www.avantisinvestors.com/avantis-investments/?t=documents&type=Mutual+Fund&type=ETF
+   body: 
+=== https://www.dimensional.com/us-en/funds/dfai/international-core-equity-market-etf [bot] -> 200 text/html; charset=utf-8 366195 bytes final=https://www.dimensional.com/us-en/funds/dfai/international-core-equity-market-etf
+   /chmedia/312752/source/download/dimensional-sma-form-crs.pdf
+   /chmedia/534805/source/download/fee-updates-november-1-2026.pdf\
+   https://my.dimensional.com/iap/284837/downloading-custodian-tax-lot-files
+=== https://www.dimensional.com/us-en/funds/dfus/us-core-equity-market-etf [bot] -> 200 text/html; charset=utf-8 365906 bytes final=https://www.dimensional.com/us-en/funds/dfus/us-core-equity-market-etf
+   /chmedia/312752/source/download/dimensional-sma-form-crs.pdf
+   /chmedia/534805/source/download/fee-updates-november-1-2026.pdf\
+   https://my.dimensional.com/iap/284837/downloading-custodian-tax-lot-files
+=== https://www.dimensional.com/us-en/funds/ [bot] -> 200 text/html; charset=utf-8 365759 bytes final=https://www.dimensional.com/us-en/funds/
+   /chmedia/312752/source/download/dimensional-sma-form-crs.pdf
+   /chmedia/534805/source/download/fee-updates-november-1-2026.pdf\
+   https://my.dimensional.com/iap/284837/downloading-custodian-tax-lot-files
