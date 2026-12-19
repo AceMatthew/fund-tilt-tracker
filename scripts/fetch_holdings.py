@@ -73,6 +73,7 @@ def find_list(o):
     return best
 
 
+LAST_ASOF = None
 ISO = {"JP":"Japan","GB":"United Kingdom","CA":"Canada","AU":"Australia","DE":"Germany","FR":"France","CH":"Switzerland",
        "NL":"Netherlands","SE":"Sweden","DK":"Denmark","HK":"Hong Kong","KR":"South Korea","TW":"Taiwan","IN":"India",
        "IT":"Italy","ES":"Spain","SG":"Singapore","NO":"Norway","FI":"Finland","BE":"Belgium","IE":"Ireland","IL":"Israel",
@@ -83,7 +84,10 @@ ISO = {"JP":"Japan","GB":"United Kingdom","CA":"Canada","AU":"Australia","DE":"G
 def vanguard(t):
     url = "https://investor.vanguard.com/vmf/api/%s/portfolio-holding/stock.json?start=1&count=20000" % t.lower()
     hd = {"Referer": "https://investor.vanguard.com/investment-products/etfs/profile/%s" % t.lower()}
-    items = find_list(jget(url, headers=hd))
+    global LAST_ASOF
+    j = jget(url, headers=hd)
+    LAST_ASOF = str(j.get("asOfDate") or "")[:10] or None if isinstance(j, dict) else None
+    items = find_list(j)
     mv = [num(pick(x, ["marketValue"]) or "") for x in items]
     use_mv = sum(1 for v in mv if v) > len(items) * .9
     out = []
@@ -110,6 +114,9 @@ def avantis(fid):
     """Avantis embeds the full holdings list in the fund's total-holdings page source."""
     url = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/%s/?type=etf" % fid
     html = get(url, timeout=90).decode("utf-8", "replace")
+    global LAST_ASOF
+    m = re.search(r"as of\s*(\d{1,2})/(\d{1,2})/(\d{4})", html, re.I)
+    LAST_ASOF = "%s-%02d-%02d" % (m.group(3), int(m.group(1)), int(m.group(2))) if m else None
     seen, out = set(), []
     for name, tk, sec, mv, wt, ctry in AV_ROW.findall(html):
         key = (tk, name)
@@ -146,8 +153,11 @@ def dimensional(t):
                 raise
     if raw is None:
         raise ValueError("no Dimensional file found for %s in the last 12 days" % t)
+    global LAST_ASOF
     out, unknown = [], set()
     for r in csv.DictReader(io.StringIO(raw)):
+        if LAST_ASOF is None:
+            LAST_ASOF = (r.get("date") or asof)[:10]
         tk = (r.get("ticker") or "").strip()
         w = num(r.get("market_value") or "") or num(r.get("weight") or "")
         if " " not in tk or not w or w <= 0 or SKIP.search(r.get("description") or ""):
@@ -174,6 +184,8 @@ def dimensional(t):
 
 
 def load(t, src):
+    global LAST_ASOF
+    LAST_ASOF = None
     mp = os.path.join(MANUAL, t + ".csv")
     if os.path.exists(mp):
         with open(mp, encoding="utf-8-sig", errors="replace") as f:
@@ -217,7 +229,7 @@ def main(only=None):
                 ks = sum(a[2] for a in agg.values())
                 rows = [[a[0], a[1], round(a[2] / ks, 6)] for a in agg.values()]
                 write_json(os.path.join(HOLD, t + ".json"),
-                           {"fund": t, "fetched": now_iso()[:10], "source": how, "rows": rows})
+                           {"fund": t, "fetched": now_iso()[:10], "asof": LAST_ASOF or now_iso()[:10], "source": how, "rows": rows})
                 print("ok", t, len(rows), "holdings via", how)
             except Exception as e:
                 errors.append("%s holdings: %s" % (t, e))
