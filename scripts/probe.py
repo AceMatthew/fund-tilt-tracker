@@ -1,39 +1,27 @@
-"""Deeper discovery of where fund pages keep holdings data (read-only GETs)."""
 import re, urllib.request, urllib.error, os
 UA = "Mozilla/5.0 (compatible; fund-tilt-tracker/1.0)"
-PAGES = [
- "https://www.avantisinvestors.com/avantis-investments/en-us/avantis-us-equity-etf/",
- "https://www.avantisinvestors.com/avantis-investments/en-us/avantis-international-equity-etf/",
- "https://www.dimensional.com/us-en/funds/dfai/international-core-equity-market-etf",
- "https://www.dimensional.com/us-en/funds/dfus/us-core-equity-market-etf",
-]
+BASE = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/114/?type=etf"
 out = []
 def get(u):
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30) as x:
-            return x.status, x.headers.get("Content-Type"), x.read().decode("utf-8", "replace")
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=40) as x:
+            return x.status, x.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        return e.code, e.headers.get("Content-Type"), ""
+        return e.code, ""
     except Exception as e:
-        return 0, str(e)[:100], ""
-for u in PAGES:
-    st, ct, t = get(u)
-    out.append("=== %s -> %s %s %d chars" % (u, st, ct, len(t)))
-    if st != 200: continue
-    out.append("  <tr> rows: %d | <table: %d" % (len(re.findall(r"<tr", t)), len(re.findall(r"<table", t))))
-    out.append("  total-holdings links: %s" % sorted(set(re.findall(r"[^\"'\s]*total-holdings[^\"'\s]*", t)))[:10])
-    out.append("  script srcs: %s" % sorted(set(re.findall(r"<script[^>]+src=[\"']([^\"']+)", t)))[:15])
-    out.append("  hrefs w/ holding|pdf|xls|csv: %s" % sorted(set(re.findall(r"href=[\"']([^\"']*(?:holding|\.pdf|\.xls|\.csv)[^\"']*)", t, re.I)))[:25])
-    out.append("  data urls (api|graphql|json|csv|xls|holdings) in text: %s" % sorted(set(re.findall(r"[\"'](/?[A-Za-z0-9_./-]*(?:api|graphql|\.json|\.csv|\.xlsx?|holdings)[A-Za-z0-9_./?=&%-]*)[\"']", t)))[:30])
-    for m in list(re.finditer(r"holdings", t, re.I))[:6]:
-        out.append("  ctx: ..." + re.sub(r"\s+", " ", t[max(0, m.start()-100):m.end()+140]) + "...")
-    # sample ticker-looking weights to see if rows are embedded
-    out.append("  looks like embedded rows (ticker+weight json): %d" % len(re.findall(r"\"(?:ticker|symbol)\"\s*:\s*\"[A-Z.]{1,6}\"", t)))
-    # follow total-holdings link if any
-    for l in sorted(set(re.findall(r"(?:https://www\.avantisinvestors\.com)?(/avantis-investments/en-us/total-holdings/\d+/[^\"'\s]*)", t)))[:1]:
-        s2, c2, t2 = get("https://www.avantisinvestors.com" + l.replace("&amp;", "&"))
-        out.append("  FOLLOW %s -> %s %s %d chars; <tr %d; hrefs: %s" % (l, s2, c2, len(t2), len(re.findall(r"<tr", t2)),
-                   sorted(set(re.findall(r"href=[\"']([^\"']*(?:csv|xls|download|export)[^\"']*)", t2, re.I)))[:10]))
+        return 0, str(e)[:100]
+def rows(t):
+    tr = re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S)
+    return [[re.sub(r"<[^>]+>|\s+", " ", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)] for r in tr]
+st, t = get(BASE)
+out.append("BASE %s %d chars" % (st, len(t)))
+R = rows(t); out.append("rows %d; header %s; first %s; last %s" % (len(R), R[0] if R else None, R[1] if len(R) > 1 else None, R[-1] if R else None))
+out.append("pagination-ish html: " + " | ".join(re.sub(r"\s+", " ", m)[:300] for m in re.findall(r"<[^>]*(?:pagination|pager|page-link|paginat)[^>]*>.{0,300}", t, re.I)[:4]))
+out.append("hrefs with page: %s" % sorted(set(re.findall(r"href=[\"']([^\"']*(?:page|offset|start)[^\"']*)", t, re.I)))[:10])
+out.append("count text: %s" % re.findall(r"[^<>]{0,40}\bholdings\b[^<>]{0,40}", t)[:6])
+out.append("embedded json hints: %s" % re.findall(r"(?:totalPages|pageSize|totalCount|page_size|holdingsData|pagesize)[^,;]{0,60}", t)[:8])
+for q in ("&page=2", "&p=2", "&pageNumber=2", "&pageIndex=2", "&pg=2", "&offset=50", "&page=3"):
+    s2, t2 = get(BASE + q); R2 = rows(t2)
+    out.append("%s -> %s rows=%d first=%s" % (q, s2, len(R2), R2[1][:3] if len(R2) > 1 else None))
 os.makedirs("data", exist_ok=True)
-open("data/probe.txt", "w").write("\n".join(out))
-print("\n".join(out)[:2500])
+open("data/probe.txt", "w").write("\n".join(out)); print("\n".join(out))
