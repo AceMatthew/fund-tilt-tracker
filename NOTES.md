@@ -1,0 +1,46 @@
+# Working notes (for resuming the build)
+
+_Last updated: 2026-12-19. Read this first if you are resuming. Newest entries at the bottom of the log._
+
+## What this project is
+Static site (GitHub Pages from `docs/`) comparing VTI/AVUS/DFUS (US) and VXUS/AVDE/DFAI (International): period gap
+(1D/1W/1M/YTD/1Y), 3x3 size/style box contributions, top stocks by impact. Site only reads JSON in `docs/data/`.
+Data is refreshed by GitHub Actions (no LLM involved): `update-prices.yml` (weekday evenings), `update-holdings.yml` (monthly + manual).
+Live site: https://acematthew.github.io/fund-tilt-tracker/
+
+## Pipeline (scripts/)
+`fetch_holdings.py` (Vanguard JSON `/vmf/api/<lowercase ticker>/...`, Avantis page-embedded data ids AVUS=114 AVDE=116,
+Dimensional dated CSV `tools-blob.dimensional.com/etf/YYYYMMDD/TICKER.csv`) -> `data/holdings/*.json`
+-> `build_universe.py` (Yahoo quotes: market cap + P/B + fwd P/E -> style-box cell) -> `docs/data/{us,intl}.json`
+-> `fetch_returns.py` (Yahoo chart; stock returns converted to USD; `since` returns from each holdings as-of date) -> `docs/data/returns.json`.
+`common.py` has `ysym()` (ticker+country -> Yahoo symbol). `config.json` lists groups/funds/sources.
+
+## Rules / constraints for whoever continues
+- User preference: change `main` only by merging a branch, after creating a `rollback/<UTC yyyymmdd-hhmm>` branch at current main
+  (git TAG pushes fail through this session's proxy, so rollback points are BRANCHES). `rollback.yml` workflow reverts to one.
+- Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` + `Claude-Session:` line from the session reminder.
+- This session cannot run workflows or call GitHub settings/Actions APIs (blocked). The user runs workflows by opening
+  github.com/AceMatthew/fund-tilt-tracker/actions/workflows/update-holdings.yml on their phone -> Run workflow.
+- This workspace cannot reach finance sites. To test network code, push to branch `probe/holdings` (it has `.github/workflows/probe.yml`,
+  triggered by pushes to `probe/**`; runs `scripts/probe.py` on a GitHub runner and commits `data/probe.txt` back to that branch).
+  Wait for a NEW bot commit whose parent is your push, then `git fetch` and read `data/probe.txt`. Deleting that branch via push failed (connection drop).
+- Keep token use low: everything runtime is automatic; do not add anything that needs an LLM to operate.
+
+## Findings so far
+- Fund-return rebuild error was mostly currency (local vs USD) and Vanguard holdings being dated Nov 30; both fixed (merged 2026-12-19).
+- Remaining unpriced: ~4% of VXUS weight, ~10% of AVDE/DFAI weight before fixes = wrong Yahoo symbols (Malaysia numeric codes, Taiwan, some euro listings).
+- Intl 1D gap includes ETF-vs-foreign-close timing (Asia trades after US close). Idea: align Asian stocks to the NEXT US day for past days.
+- Free price APIs (Alpha Vantage 25-100/day, Twelve Data 800/day, Polygon 5/min) are too small for ~5,800 stocks; Yahoo stays primary.
+
+## Plan: symbol resolver (in progress)
+- [ ] 1. Keep ISIN per holding in `data/holdings/*.json` rows -> `[sym, name, weight, isin]` (update build_universe unpacking).
+- [ ] 2. `scripts/resolve_symbols.py`: for unpriced holdings with ISIN, try Yahoo search by ISIN, then OpenFIGI (free: 25 req/min x10 jobs) ->
+        candidate Yahoo symbols (exchCode->suffix); verify via Yahoo chart; cache in `data/symbols.json` {isin: {sym, src, date}} (+ failures, retry after 30 days).
+- [ ] 3. `fetch_holdings.py` applies `data/symbols.json` overrides by ISIN.
+- [ ] 4. Orchestrate in `scripts/run_all.py` (holdings -> universe -> returns -> resolve -> if new mappings, rerun once); point `update-holdings.yml` at it.
+- [ ] 5. Test on runner via probe branch; check unpriced share; merge to main (with rollback branch).
+- [ ] 6. Stooq fallback for anything Yahoo cannot price (first test its coverage: UK/HK/etc.).
+- [ ] 7. Optional: 1D alignment of Asian stocks to next US day; NAV snapshots.
+
+## Log
+- 2026-12-19: notes file created; plan above agreed with user. Rollback branches so far: rollback/20261218-2102, 20261219-0503, -0519, -0600, -1551, -1559.
