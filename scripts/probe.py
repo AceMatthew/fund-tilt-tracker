@@ -1,20 +1,28 @@
 import json, os, subprocess, sys, time
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 out = []
-import urllib.request
-try:
-    u = "https://investor.vanguard.com/vmf/api/VXUS/portfolio-holding/stock.json?start=1&count=20000"
-    raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; fund-tilt-tracker/1.0)", "Referer": "https://investor.vanguard.com/investment-products/etfs/profile/vxus"}), timeout=60).read()
-    j = json.loads(raw)
-    ent = (j.get("fund") or j).get("entity") or []
-    out.append("VXUS raw: %d bytes, top keys %s, size=%s, entities=%d" % (len(raw), list(j)[:5], j.get("size"), len(ent)))
-    for e in ent[:3] + ent[2000:2002]:
-        out.append("  VXUS entity: " + json.dumps(e)[:420])
-    out.append("  entities with empty ticker: %d of %d; with isin: %d" % (sum(1 for e in ent if not e.get("ticker")), len(ent), sum(1 for e in ent if e.get("isin"))))
-except Exception as e:
-    out.append("VXUS raw failed: %s" % e)
+import urllib.request, urllib.error
+V = "https://investor.vanguard.com"
+for u in (V+"/vmf/api/VXUS/portfolio-holding/stock.json?start=1&count=20000", V+"/vmf/api/vxus/portfolio-holding/stock.json?start=1&count=20000",
+          V+"/vmf/api/VXUS/portfolio-holding/stock.json", V+"/vmf/api/VXUS/portfolio-holding/stock.json?start=1&count=500",
+          V+"/investment-products/etfs/profile/api/VXUS/portfolio-holding/stock", V+"/vmf/api/VTI/portfolio-holding/stock.json?start=1&count=5"):
+    try:
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; fund-tilt-tracker/1.0)", "Referer": V + "/investment-products/etfs/profile/vxus"}), timeout=60)
+            st, raw = r.status, r.read()
+        except urllib.error.HTTPError as e:
+            st, raw = e.code, e.read()
+        txt = raw.decode("utf-8", "replace")
+        try:
+            j = json.loads(txt); ent = (j.get("fund") or {}).get("entity") or j.get("entity") or []
+            out.append("%s -> %s %d bytes keys=%s entities=%d" % (u.replace(V, ""), st, len(raw), list(j)[:6], len(ent)))
+            out.append("   head: " + json.dumps(j)[:600])
+        except Exception:
+            out.append("%s -> %s %d bytes non-json: %s" % (u.replace(V, ""), st, len(raw), " ".join(txt.split())[:500]))
+    except Exception as e:
+        out.append("%s -> failed %s" % (u, str(e)[:100]))
 open(os.path.join(root, "data", "probe.txt"), "w").write("\n".join(out))
-for step in ("fetch_holdings.py", "build_universe.py", "fetch_returns.py"):
+for step in ():
     t0 = time.time()
     try:
         r = subprocess.run([sys.executable, os.path.join(here, step)], capture_output=True, text=True, timeout=2400, cwd=root)
