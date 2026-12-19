@@ -1,32 +1,21 @@
-DFUS 20261219 -> 404 application/xml 0 bytes
-DFUS 20261218 -> 404 application/xml 0 bytes
-DFUS 20261217 -> 200 application/octet-stream 262556 bytes
-  first 40 bytes: b'date,etf_ticker,ticker,description,weigh'
-  decoded as utf-8-sig: 2217 lines
-  | date,etf_ticker,ticker,description,weight,market_value,identifier,isin,sedol,shares,coupon_rate,maturity_date,principal
-  | 2026-12-17,DFUS,WINA US,WINMARK CORP,1.18324e-05,243937.54,974250102,US9742501029,2391092,994.0,0.0,,243937.54
-  | 2026-12-17,DFUS,CCBG US,CAPITAL CITY BANK GROUP I,1.08943e-05,224597.86,139674105,US1396741050,2186759,4946.0,0.0,,224597.86
-  | 2026-12-17,DFUS,ALLY US,ALLY FINANCIAL INC,0.0001485189,3061872.36,02005N100,US02005N1000,B72XK05,85194.0,0.0,,3061872.36
-  | 2026-12-17,DFUS,DXCM US,DEXCOM INC,0.0004539774,9359217.0,252131107,US2521311074,B0796X4,117726.0,0.0,,9359217.0
-  | 2026-12-17,DFUS,ARVN US,ARVINAS INC,6.516e-06,134333.54,04335A105,US04335A1051,BDZ30Q0,19697.0,0.0,,134333.54
-  | 2026-12-17,DFUS,FIZZ US,NATIONAL BEVERAGE CORP,1.64743e-05,339634.28,635017106,US6350171061,2638625,9754.0,0.0,,339634.28
-  | 2026-12-17,DFUS,WSC US,WILLSCOT HOLDINGS CORP,4.24223e-05,874579.44,971378104,US9713781048,BMHL0Z4,50379.0,0.0,,874579.44
-  | ...2026-12-17,DFUS,TAP US,MOLSON COORS,8.48756e-05,1749799.68,60871R209,US60871R2094,B067BM3,47139.0,0.0,,1749799.68
-  | ...2026-12-17,DFUS,ULS US,UL SOLUTIONS INC,0.0001086457,2239844.19,903731107,US9037311076,BPW6WJ3,28727.0,0.0,,2239844.19
-  | ...2026-12-17,DFUS,ANIP US,ANI PHARMACEUTICALS INC,2.0094e-05,414257.61,00182C103,US00182C1036,BCDWBX6,5721.0,0.0,,414257.61
-DFAI 20261219 -> 404 application/xml 0 bytes
-DFAI 20261218 -> 404 application/xml 0 bytes
-DFAI 20261217 -> 200 application/octet-stream 438959 bytes
-  first 40 bytes: b'date,etf_ticker,ticker,description,weigh'
-  decoded as utf-8-sig: 3770 lines
-  | date,etf_ticker,ticker,description,weight,market_value,identifier,isin,sedol,shares,coupon_rate,maturity_date,principal
-  | 2026-12-17,DFAI,CEL IT,CELLCOM ISRAEL LTD,5.4525e-05,958417.17,B23WQK8,IL0011015349,B23WQK8,87847.0,0.0,,3175945.67
-  | 2026-12-17,DFAI,AUTO NO,AUTOSTORE HOLDINGS LTD,5.96749e-05,1048939.32,BN49G27,BMG0670A1099,BN49G27,606703.0,0.0,,10368287.41
-  | 2026-12-17,DFAI,VNT AU,VENTIA SERVICES GROUP PTY,0.0001300813,2286513.87,BNV08F0,AU0000184459,BNV08F0,696107.0,0.0,,3536535.82
-  | 2026-12-17,DFAI,DRO AU,DRONESHIELD LTD,7.2115e-06,126760.52,BYV1JW4,AU000000DRO2,BYV1JW4,149394.0,0.0,,197200.08
-  | 2026-12-17,DFAI,UCG IM,UNICREDIT SPA,0.0042709381,75072720.16,BYMXPS7,IT0005239360,BYMXPS7,896403.0,0.0,,70182939.9
-  | 2026-12-17,DFAI,MDTR IT,MEDITERRANEAN TOWERS LTD,5.0606e-06,88953.17,BKRCD09,IL0011315236,BKRCD09,19923.0,0.0,,296454.24
-  | 2026-12-17,DFAI,BAMI IM,BANCO BPM SPA,0.0007273154,12784438.46,BYMD5K9,IT0005218380,BYMD5K9,885043.0,0.0,,11950223.74
-  | ...2026-12-17,DFAI,STF FP,STEF SA,2.29554e-05,403500.18,B0VY3M3,FR0000064271,B0VY3M3,2974.0,0.0,,377103.2
-  | ...2026-12-17,DFAI,STH SP,STARHUB LTD,1.32214e-05,232400.69,B1CNDB5,SG1V12936232,B1CNDB5,252300.0,0.0,,302760.0
-  | ...2026-12-17,DFAI,1376 JP,KANEKO SEEDS CO LTD,1.532e-07,2692.58,6483401,JP3216200000,6483401,300.0,0.0,,435000.0
+=== fetch_holdings.py exit=0 13s
+  out| ok VTI 1200 holdings via vanguard
+  out| ok AVUS 999 holdings via avantis page 114
+  out| ok DFUS 983 holdings via dimensional 2026-12-17
+  out| ok DFAI 1197 holdings via dimensional 2026-12-17
+  err| note: unmapped exchange codes for DFUS: ['U']
+  err| FAILED VXUS Vanguard response had no usable holdings
+  err| FAILED AVDE no source: set a url in config.json or add data/manual/AVDE.csv
+  err| note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
+=== build_universe.py exit=0 4s
+  out| us 1418 stocks; 8 unclassified
+  err| FAILED intl no holdings file for: VXUS, AVDE
+=== fetch_returns.py exit=0 24s
+  out| asof 2026-12-18 | 1409 of 1868 stocks priced
+  err| /home/runner/work/fund-tilt-tracker/fund-tilt-tracker/scripts/fetch_returns.py:15: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version.
+  err|   pts = [(dt.datetime.utcfromtimestamp(t + off).date().isoformat(), p) for t, p in zip(r["timestamp"], adj) if p]
+STATUS: {"sample": true, "returns_updated": "2026-12-19T05:28Z", "holdings_updated": "2026-12-19T05:28Z", "errors": {"holdings": ["VXUS holdings: Vanguard response had no usable holdings", "AVDE holdings: no source: set a url in config.json or add data/manual/AVDE.csv"], "universe": ["intl universe: no holdings file for: VXUS, AVDE"], "returns": []}, "universe_updated": "2026-12-19T05:28Z"}
+asof 2026-12-18; funds {"VTI": [1.435, 3.278, 0.089, 8.235, 9.2], "AVUS": [1.373, 2.104, -1.568, 9.736, 10.487], "DFUS": [1.455, 3.305, -0.001, 8.224, 9.284], "VXUS": [-0.105, 0.239, -1.0, 4.752, 6.492], "AVDE": [0.262, -0.685, -2.29, 3.937, 5.435], "DFAI": [0.359, -0.051, -1.549, 5.321, 6.579]}
+stocks priced: 1409 of 1868
+us: updated 2026-12-19, funds {'VTI': 1200, 'AVUS': 999, 'DFUS': 983}, classified 1410/1418
+intl: updated 2026-12-01, funds {'VXUS': 450, 'AVDE': 450, 'DFAI': 450}, classified 450/450
