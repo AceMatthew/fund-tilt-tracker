@@ -54,7 +54,7 @@ def build(g):
         raise ValueError("no holdings file for: " + ", ".join(missing))
     names, syms = {}, []
     for h in holds.values():
-        for s, n, w in h["rows"]:
+        for s, n, w, *_ in h["rows"]:
             if s not in names:
                 names[s] = n
                 syms.append(s)
@@ -87,7 +87,7 @@ def build(g):
     for s in size:
         parts = [r[s] for r in (rb, re_) if s in r]
         score[s] = sum(parts) / len(parts) if parts else 0.5
-    ref = dict((s, w) for s, _, w in holds[g["funds"][0]]["rows"])
+    ref = dict((s, w) for s, _n, w, *_ in holds[g["funds"][0]]["rows"])
     cell = {}
     for sz in range(3):
         members = sorted([s for s in size if size[s] == sz], key=lambda s: -score[s])
@@ -98,9 +98,9 @@ def build(g):
             cell[s] = sz * 3 + (0 if frac < 1 / 3 else 1 if frac < 2 / 3 else 2)
             c += w
     meta = {s: [names[s], cell.get(s, -1)] for s in syms}
-    funds = {t: [[s, w] for s, _, w in h["rows"]] for t, h in holds.items()}
+    funds = {t: [[s, w] for s, _n, w, *_ in h["rows"]] for t, h in holds.items()}
     write_json(os.path.join(DATA, g["id"] + ".json"),
-               {"updated": max(h["fetched"] for h in holds.values()), "funds": funds, "meta": meta})
+               {"updated": max(h["fetched"] for h in holds.values()), "asofs": {t: h.get("asof") or h["fetched"] for t, h in holds.items()}, "funds": funds, "meta": meta})
     unclassified = sum(1 for s in syms if s not in cell)
     print(g["id"], len(syms), "stocks;", unclassified, "unclassified")
     return ["%s: %d of %d stocks had no market data (shown as 'other')" % (g["id"], unclassified, len(syms))] if unclassified > len(syms) * .2 else []

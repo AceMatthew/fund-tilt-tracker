@@ -73,17 +73,21 @@ def find_list(o):
     return best
 
 
+LAST_ASOF = None
 ISO = {"JP":"Japan","GB":"United Kingdom","CA":"Canada","AU":"Australia","DE":"Germany","FR":"France","CH":"Switzerland",
        "NL":"Netherlands","SE":"Sweden","DK":"Denmark","HK":"Hong Kong","KR":"South Korea","TW":"Taiwan","IN":"India",
        "IT":"Italy","ES":"Spain","SG":"Singapore","NO":"Norway","FI":"Finland","BE":"Belgium","IE":"Ireland","IL":"Israel",
        "BR":"Brazil","ZA":"South Africa","MX":"Mexico","NZ":"New Zealand","AT":"Austria","PT":"Portugal","PL":"Poland",
-       "TH":"Thailand","MY":"Malaysia","ID":"Indonesia","SA":"Saudi Arabia","CN":"China"}
+       "JE":"United Kingdom","GG":"United Kingdom","IM":"United Kingdom","TH":"Thailand","MY":"Malaysia","ID":"Indonesia","SA":"Saudi Arabia","CN":"China"}
 
 
 def vanguard(t):
     url = "https://investor.vanguard.com/vmf/api/%s/portfolio-holding/stock.json?start=1&count=20000" % t.lower()
     hd = {"Referer": "https://investor.vanguard.com/investment-products/etfs/profile/%s" % t.lower()}
-    items = find_list(jget(url, headers=hd))
+    global LAST_ASOF
+    j = jget(url, headers=hd)
+    LAST_ASOF = str(j.get("asOfDate") or "")[:10] or None if isinstance(j, dict) else None
+    items = find_list(j)
     mv = [num(pick(x, ["marketValue"]) or "") for x in items]
     use_mv = sum(1 for v in mv if v) > len(items) * .9
     out = []
@@ -92,14 +96,15 @@ def vanguard(t):
         tk = pick(x, ["ticker", "symbol"])
         if w and w > 0 and tk:
             isin = str(pick(x, ["isin"]) or "")
+            hk = isin[:2].upper() in ("KY", "BM", "VG") and str(tk).isdigit() and len(str(tk)) <= 5
             out.append({"ticker": str(tk), "name": str(pick(x, ["longName", "shortName", "name"]) or ""),
-                        "weight": w, "country": ISO.get(isin[:2].upper(), "")})
+                        "weight": w, "country": "Hong Kong" if hk else ISO.get(isin[:2].upper(), ""), "isin": isin})
     if not out:
         raise ValueError("Vanguard response had no usable holdings")
     return out
 
 
-AV_ROW = re.compile(r'\{name:"((?:[^"\\]|\\.)*)",ticker:"([^"]*)",securityType:"([^"]*)",cusip:"[^"]*",isin:"[^"]*",sedol:"[^"]*",'
+AV_ROW = re.compile(r'\{name:"((?:[^"\\]|\\.)*)",ticker:"([^"]*)",securityType:"([^"]*)",cusip:"[^"]*",isin:"([^"]*)",sedol:"[^"]*",'
                     r'shareQuantity:"[^"]*",contractCount:"[^"]*",baseMarketValue:"([^"]*)",weight:"([^"]*)",coupon:"[^"]*",'
                     r'maturityDate:"[^"]*",sector:"[^"]*",country:"([^"]*)"\}')
 AV_SKIP = re.compile(r"cash|currency|future|treasury|repo|swap|forward|money market", re.I)
@@ -109,26 +114,21 @@ def avantis(fid):
     """Avantis embeds the full holdings list in the fund's total-holdings page source."""
     url = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/%s/?type=etf" % fid
     html = get(url, timeout=90).decode("utf-8", "replace")
+    global LAST_ASOF
+    m = re.search(r"as of\s*(\d{1,2})/(\d{1,2})/(\d{4})", html, re.I)
+    LAST_ASOF = "%s-%02d-%02d" % (m.group(3), int(m.group(1)), int(m.group(2))) if m else None
     seen, out = set(), []
-    for name, tk, sec, mv, wt, ctry in AV_ROW.findall(html):
+    for name, tk, sec, isin, mv, wt, ctry in AV_ROW.findall(html):
         key = (tk, name)
         if key in seen or not tk or AV_SKIP.search(sec) or AV_SKIP.search(name):
             continue
         seen.add(key)
         w = num(mv) or num(wt)
         if w and w > 0:
-            out.append({"ticker": tk, "name": name, "weight": w, "country": ctry.title()})
+            out.append({"ticker": tk, "name": name, "weight": w, "country": ctry.title(), "isin": isin})
     if len(out) < 50:
         raise ValueError("Avantis page %s: only %d holdings parsed (page layout may have changed)" % (fid, len(out)))
     return out
-
-
-# Bloomberg exchange code (last token of Dimensional tickers) -> Yahoo suffix
-BBG = {"US": "", "UN": "", "UW": "", "UQ": "", "UA": "", "UP": "", "LN": ".L", "JP": ".T", "JT": ".T", "CT": ".TO", "CN": ".TO",
-       "AU": ".AX", "GR": ".DE", "GY": ".DE", "FP": ".PA", "SW": ".SW", "NA": ".AS", "SS": ".ST", "DC": ".CO", "HK": ".HK",
-       "KS": ".KS", "KP": ".KQ", "TT": ".TW", "TWO": ".TWO", "IM": ".MI", "SM": ".MC", "SP": ".SI", "NO": ".OL", "FH": ".HE",
-       "BB": ".BR", "ID": ".IR", "IT": ".TA", "PL": ".LS", "AV": ".VI", "NZ": ".NZ", "BZ": ".SA", "SJ": ".JO", "MM": ".MX",
-       "PW": ".WA", "TB": ".BK", "MK": ".KL", "IJ": ".JK", "IN": ".NS", "IB": ".NS", "CH": "", "SR": ".SR"}
 
 
 def dimensional(t):
@@ -145,8 +145,11 @@ def dimensional(t):
                 raise
     if raw is None:
         raise ValueError("no Dimensional file found for %s in the last 12 days" % t)
+    global LAST_ASOF
     out, unknown = [], set()
     for r in csv.DictReader(io.StringIO(raw)):
+        if LAST_ASOF is None:
+            LAST_ASOF = (r.get("date") or asof)[:10]
         tk = (r.get("ticker") or "").strip()
         w = num(r.get("market_value") or "") or num(r.get("weight") or "")
         if " " not in tk or not w or w <= 0 or SKIP.search(r.get("description") or ""):
@@ -164,7 +167,7 @@ def dimensional(t):
             unknown.add(code)
             if len(code) == 1:
                 sym += "-" + code
-        out.append({"ticker": sym, "name": (r.get("description") or "").strip(), "weight": w, "country": country})
+        out.append({"ticker": sym, "name": (r.get("description") or "").strip(), "weight": w, "country": country, "isin": isin})
     if len(out) < 50:
         raise ValueError("Dimensional %s: only %d holdings parsed" % (t, len(out)))
     if unknown:
@@ -173,6 +176,8 @@ def dimensional(t):
 
 
 def load(t, src):
+    global LAST_ASOF
+    LAST_ASOF = None
     mp = os.path.join(MANUAL, t + ".csv")
     if os.path.exists(mp):
         with open(mp, encoding="utf-8-sig", errors="replace") as f:
@@ -193,6 +198,7 @@ def main(only=None):
     c = cfg()
     cap, cut = c["holdings"]["max_per_fund"], c["holdings"]["cumulative_cutoff"]
     errors = []
+    symmap = load_symbols()["map"]
     for g in groups():
         for t in g["funds"]:
             if only and t not in only:
@@ -210,13 +216,14 @@ def main(only=None):
                     cum += x["weight"]
                 agg = {}
                 for x in kept:
-                    s = ysym(x["ticker"], x["country"], g.get("us", False))
-                    a = agg.setdefault(s, [s, x["name"][:28], 0.0])
+                    isin = x.get("isin") or ""
+                    s = (symmap.get(isin) or {}).get("sym") or ysym(x["ticker"], x["country"], g.get("us", False))
+                    a = agg.setdefault(s, [s, x["name"][:28], 0.0, isin])
                     a[2] += x["weight"]
                 ks = sum(a[2] for a in agg.values())
-                rows = [[a[0], a[1], round(a[2] / ks, 6)] for a in agg.values()]
+                rows = [[a[0], a[1], round(a[2] / ks, 6), a[3]] for a in agg.values()]
                 write_json(os.path.join(HOLD, t + ".json"),
-                           {"fund": t, "fetched": now_iso()[:10], "source": how, "rows": rows})
+                           {"fund": t, "fetched": now_iso()[:10], "asof": LAST_ASOF or now_iso()[:10], "source": how, "rows": rows})
                 print("ok", t, len(rows), "holdings via", how)
             except Exception as e:
                 errors.append("%s holdings: %s" % (t, e))

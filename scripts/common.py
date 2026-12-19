@@ -88,7 +88,7 @@ SUFFIX = {
 
 
 def ysym(ticker, country="", us=False):
-    t = str(ticker).strip().upper().replace(" ", "-")
+    t = str(ticker).strip().upper().replace(" ", "-").rstrip(".")
     if us:
         return t.replace(".", "-")
     if re.search(r"\.[A-Z]{1,3}$", t):
@@ -96,10 +96,42 @@ def ysym(ticker, country="", us=False):
     c = (country or "").strip().lower()
     if c in ("china", "china a"):
         d = re.sub(r"\D", "", t)
-        return d + (".SS" if d.startswith("6") else ".SZ") if d else t
+        if not d:
+            return t
+        if len(d) <= 5:  # Hong Kong-listed H-share / red chip
+            return d.zfill(4) + ".HK"
+        return d + (".SS" if d.startswith(("6", "9")) else ".SZ")
     suf = SUFFIX.get(c)
     if not suf:
         return t
     if suf == ".HK" and t.isdigit():
         t = t.zfill(4)
     return t + suf
+
+
+# Bloomberg exchange code (last token of Dimensional tickers) -> Yahoo suffix
+BBG = {"US": "", "UN": "", "UW": "", "UQ": "", "UA": "", "UP": "", "LN": ".L", "JP": ".T", "JT": ".T", "CT": ".TO", "CN": ".TO",
+       "AU": ".AX", "GR": ".DE", "GY": ".DE", "FP": ".PA", "SW": ".SW", "NA": ".AS", "SS": ".ST", "DC": ".CO", "HK": ".HK",
+       "KS": ".KS", "KP": ".KQ", "TT": ".TW", "TWO": ".TWO", "IM": ".MI", "SM": ".MC", "SP": ".SI", "NO": ".OL", "FH": ".HE",
+       "BB": ".BR", "ID": ".IR", "IT": ".TA", "PL": ".LS", "AV": ".VI", "NZ": ".NZ", "BZ": ".SA", "SJ": ".JO", "MM": ".MX",
+       "PW": ".WA", "TB": ".BK", "MK": ".KL", "IJ": ".JK", "IN": ".NS", "IB": ".NS", "CH": "", "SR": ".SR"}
+
+
+
+SYMFILE = os.path.join(ROOT, "data", "symbols.json")
+
+
+def load_symbols():
+    return read_json(SYMFILE, {"map": {}, "fail": {}}) or {"map": {}, "fail": {}}
+
+
+def yahoo_from_bbg(ticker, code):
+    """Bloomberg/OpenFIGI ticker + exchange code -> Yahoo symbol (None if the exchange is unknown)."""
+    if code not in BBG:
+        return None
+    sym = str(ticker).strip().rstrip("/").rstrip(".").replace("/", "-").replace(" ", "-")
+    if not sym:
+        return None
+    if BBG[code] == ".HK" and sym.isdigit():
+        sym = sym.zfill(4)
+    return sym + BBG[code]
