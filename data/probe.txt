@@ -1,209 +1,32 @@
-AVUS via avantis(114): 1998 holdings, total MV 14260820217
-   AAPL    APPLE INC COMMON STOCK USD.00001   6.021% United States
-   MSFT    MICROSOFT CORP COMMON STOCK USD.00 4.236% United States
-   AMZN    AMAZON.COM INC COMMON STOCK USD.01 3.712% United States
-   NVDA    NVIDIA CORP COMMON STOCK USD.001   3.702% United States
-   META    META PLATFORMS INC CLASS A COMMON  2.668% United States
-   MU      MICRON TECHNOLOGY INC COMMON STOCK 2.172% United States
-   countries: ['United States']
---- page titles for ids 1..200 (head only)
-1: HTTP 500
-2: HTTP 500
-3: HTTP 500
-4: HTTP 500
-5: HTTP 500
-6: View total holdings information for Avantis Global Equity UCITS ETF.
-7: View total holdings information for Avantis Global Small Cap Value UCITS ETF.
-8: View total holdings information for Avantis Emerging Markets Equity UCITS ETF.
-9: HTTP 500
-10: HTTP 500
-11: HTTP 500
-12: HTTP 500
-13: HTTP 500
-14: HTTP 500
-15: HTTP 500
-16: HTTP 500
-17: HTTP 500
-18: HTTP 500
-19: HTTP 500
-20: View total holdings information for Growth Fund.
-21: View total holdings information for Select Fund.
-22: View total holdings information for Ultra Fund.
-23: View total holdings information for Short-Term Government Fund.
-24: HTTP 500
-25: HTTP 500
-26: HTTP 500
-27: HTTP 500
-28: View total holdings information for Intermediate-Term Tax-Free Bond Fund.
-29: HTTP 500
-30: View total holdings information for Heritage Fund.
-31: View total holdings information for Balanced Fund.
-32: HTTP 500
-33: HTTP 500
-34: HTTP 500
-35: HTTP 500
-36: HTTP 500
-37: View total holdings information for Real Estate Fund.
-38: View total holdings information for Equity Income Fund.
-39: View total holdings information for Value Fund.
-40: View total holdings information for International Opportunities Fund.
-41: View total holdings information for International Growth Fund.
-42: HTTP 500
-43: View total holdings information for Emerging Markets Fund.
-44: View total holdings information for Strategic Allocation: Conservative Fund.
-45: View total holdings information for Strategic Allocation: Moderate Fund.
-46: View total holdings information for Strategic Allocation: Aggressive Fund.
-47: HTTP 500
-48: HTTP 500
-49: HTTP 500
-50: View total holdings information for Avantis Core Fixed Income Fund.
-51: HTTP 500
-52: HTTP 500
-53: View total holdings information for American Century Ultrashort Income ETF.
-54: View total holdings information for VP Avantis Global Equity Allocation Fund.
-55: HTTP 500
-56: View total holdings information for Avantis U.S. Small Cap Equity Fund.
-57: HTTP 500
-58: HTTP 500
-59: HTTP 500
-60: HTTP 500
-61: HTTP 500
-62: HTTP 500
-63: HTTP 500
-64: HTTP 500
-65: HTTP 500
-66: HTTP 500
-67: HTTP 500
-68: HTTP 500
-69: HTTP 500
-70: HTTP 500
-71: HTTP 500
-72: HTTP 500
-73: HTTP 500
-74: HTTP 500
-75: View total holdings information for Avantis Total Equity Markets ETF.
-76: View total holdings information for American Century Small Cap Growth Insights ETF.
-77: View total holdings information for American Century Small Cap Value Insights ETF.
-78: HTTP 500
-79: HTTP 500
-80: HTTP 500
-81: HTTP 500
-82: HTTP 500
-83: HTTP 500
-84: HTTP 500
-85: HTTP 500
-86: HTTP 500
-87: HTTP 500
-88: HTTP 500
-89: HTTP 500
-90: HTTP 500
-91: HTTP 500
-92: HTTP 500
-93: HTTP 500
-94: HTTP 500
-95: HTTP 500
-96: HTTP 500
-97: HTTP 500
-98: HTTP 500
-99: HTTP 500
-100: View total holdings information for Mid Cap Value Fund.
-101: View total holdings information for High-Yield Fund.
-102: View total holdings information for Focused Global Growth Fund.
-103: HTTP 500
-104: HTTP 500
-105: HTTP 500
-106: HTTP 500
-107: HTTP 500
-108: HTTP 500
-109: HTTP 500
-110: HTTP 500
-111: HTTP 500
-112: HTTP 500
-113: View total holdings information for Large Cap Equity Fund.
-114: View total holdings information for Avantis U.S. Equity ETF.
-115: HTTP 500
-116: View total holdings information for Avantis International Equity ETF.
-117: View total holdings information for Short Duration Inflation Protection Bond Fund.
-118: View total holdings information for Avantis Emerging Markets Equity ETF.
-119: View total holdings information for Avantis U.S. Small Cap Value ETF.
-120: View total holdings information for Avantis International Small Cap Value ETF.
-121: HTTP 500
-122: HTTP 500
-123: HTTP 500
-124: HTTP 500
-125: HTTP 500
-126: HTTP 500
-127: HTTP 500
-128: HTTP 500
-129: HTTP 500
-130: HTTP 500
-131: HTTP 500
-132: HTTP 500
-133: HTTP 500
-134: HTTP 500
-135: HTTP 500
-136: View total holdings information for Small Cap Growth Fund.
-137: HTTP 500
-138: HTTP 500
-139: HTTP 500
-140: HTTP 500
-141: HTTP 500
-142: HTTP 500
-143: HTTP 500
-144: HTTP 500
-145: HTTP 500
-146: HTTP 500
-147: View total holdings information for U.S. Government Money Market Fund.
-148: HTTP 500
-149: View total holdings information for Diversified Bond Fund.
-150: View total holdings information for One Choice Portfolio: Very Aggressive.
-151: View total holdings information for One Choice Portfolio: Aggressive.
-152: View total holdings information for One Choice Portfolio: Moderate.
-153: View total holdings information for One Choice Portfolio: Conservative.
-154: View total holdings information for One Choice Portfolio: Very Conservative.
-155: HTTP 500
-156: HTTP 500
-157: View total holdings information for Disciplined Growth Fund.
-158: HTTP 500
-159: HTTP 500
-160: HTTP 500
-161: HTTP 500
-162: HTTP 500
-163: HTTP 500
-164: HTTP 500
-165: HTTP 500
-166: HTTP 500
-167: HTTP 500
-168: HTTP 500
-169: HTTP 500
-170: HTTP 500
-171: HTTP 500
-172: HTTP 500
-173: HTTP 500
-174: HTTP 500
-175: HTTP 500
-176: HTTP 500
-177: HTTP 500
-178: HTTP 500
-179: HTTP 500
-180: HTTP 500
-181: HTTP 500
-182: HTTP 500
-183: HTTP 500
-184: HTTP 500
-185: HTTP 500
-186: HTTP 500
-187: HTTP 500
-188: HTTP 500
-189: HTTP 500
-190: HTTP 500
-191: HTTP 500
-192: HTTP 500
-193: HTTP 500
-194: HTTP 500
-195: HTTP 500
-196: HTTP 500
-197: HTTP 500
-198: HTTP 500
-199: HTTP 500
-200: HTTP 500
+DFUS 20261219 -> 404 application/xml 0 bytes
+DFUS 20261218 -> 404 application/xml 0 bytes
+DFUS 20261217 -> 200 application/octet-stream 262556 bytes
+  first 40 bytes: b'date,etf_ticker,ticker,description,weigh'
+  decoded as utf-8-sig: 2217 lines
+  | date,etf_ticker,ticker,description,weight,market_value,identifier,isin,sedol,shares,coupon_rate,maturity_date,principal
+  | 2026-12-17,DFUS,WINA US,WINMARK CORP,1.18324e-05,243937.54,974250102,US9742501029,2391092,994.0,0.0,,243937.54
+  | 2026-12-17,DFUS,CCBG US,CAPITAL CITY BANK GROUP I,1.08943e-05,224597.86,139674105,US1396741050,2186759,4946.0,0.0,,224597.86
+  | 2026-12-17,DFUS,ALLY US,ALLY FINANCIAL INC,0.0001485189,3061872.36,02005N100,US02005N1000,B72XK05,85194.0,0.0,,3061872.36
+  | 2026-12-17,DFUS,DXCM US,DEXCOM INC,0.0004539774,9359217.0,252131107,US2521311074,B0796X4,117726.0,0.0,,9359217.0
+  | 2026-12-17,DFUS,ARVN US,ARVINAS INC,6.516e-06,134333.54,04335A105,US04335A1051,BDZ30Q0,19697.0,0.0,,134333.54
+  | 2026-12-17,DFUS,FIZZ US,NATIONAL BEVERAGE CORP,1.64743e-05,339634.28,635017106,US6350171061,2638625,9754.0,0.0,,339634.28
+  | 2026-12-17,DFUS,WSC US,WILLSCOT HOLDINGS CORP,4.24223e-05,874579.44,971378104,US9713781048,BMHL0Z4,50379.0,0.0,,874579.44
+  | ...2026-12-17,DFUS,TAP US,MOLSON COORS,8.48756e-05,1749799.68,60871R209,US60871R2094,B067BM3,47139.0,0.0,,1749799.68
+  | ...2026-12-17,DFUS,ULS US,UL SOLUTIONS INC,0.0001086457,2239844.19,903731107,US9037311076,BPW6WJ3,28727.0,0.0,,2239844.19
+  | ...2026-12-17,DFUS,ANIP US,ANI PHARMACEUTICALS INC,2.0094e-05,414257.61,00182C103,US00182C1036,BCDWBX6,5721.0,0.0,,414257.61
+DFAI 20261219 -> 404 application/xml 0 bytes
+DFAI 20261218 -> 404 application/xml 0 bytes
+DFAI 20261217 -> 200 application/octet-stream 438959 bytes
+  first 40 bytes: b'date,etf_ticker,ticker,description,weigh'
+  decoded as utf-8-sig: 3770 lines
+  | date,etf_ticker,ticker,description,weight,market_value,identifier,isin,sedol,shares,coupon_rate,maturity_date,principal
+  | 2026-12-17,DFAI,CEL IT,CELLCOM ISRAEL LTD,5.4525e-05,958417.17,B23WQK8,IL0011015349,B23WQK8,87847.0,0.0,,3175945.67
+  | 2026-12-17,DFAI,AUTO NO,AUTOSTORE HOLDINGS LTD,5.96749e-05,1048939.32,BN49G27,BMG0670A1099,BN49G27,606703.0,0.0,,10368287.41
+  | 2026-12-17,DFAI,VNT AU,VENTIA SERVICES GROUP PTY,0.0001300813,2286513.87,BNV08F0,AU0000184459,BNV08F0,696107.0,0.0,,3536535.82
+  | 2026-12-17,DFAI,DRO AU,DRONESHIELD LTD,7.2115e-06,126760.52,BYV1JW4,AU000000DRO2,BYV1JW4,149394.0,0.0,,197200.08
+  | 2026-12-17,DFAI,UCG IM,UNICREDIT SPA,0.0042709381,75072720.16,BYMXPS7,IT0005239360,BYMXPS7,896403.0,0.0,,70182939.9
+  | 2026-12-17,DFAI,MDTR IT,MEDITERRANEAN TOWERS LTD,5.0606e-06,88953.17,BKRCD09,IL0011315236,BKRCD09,19923.0,0.0,,296454.24
+  | 2026-12-17,DFAI,BAMI IM,BANCO BPM SPA,0.0007273154,12784438.46,BYMD5K9,IT0005218380,BYMD5K9,885043.0,0.0,,11950223.74
+  | ...2026-12-17,DFAI,STF FP,STEF SA,2.29554e-05,403500.18,B0VY3M3,FR0000064271,B0VY3M3,2974.0,0.0,,377103.2
+  | ...2026-12-17,DFAI,STH SP,STARHUB LTD,1.32214e-05,232400.69,B1CNDB5,SG1V12936232,B1CNDB5,252300.0,0.0,,302760.0
+  | ...2026-12-17,DFAI,1376 JP,KANEKO SEEDS CO LTD,1.532e-07,2692.58,6483401,JP3216200000,6483401,300.0,0.0,,435000.0
