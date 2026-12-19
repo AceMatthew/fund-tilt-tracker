@@ -79,7 +79,7 @@ def now_iso():
 SUFFIX = {
     "japan": ".T", "united kingdom": ".L", "canada": ".TO", "australia": ".AX", "germany": ".DE",
     "france": ".PA", "switzerland": ".SW", "netherlands": ".AS", "sweden": ".ST", "denmark": ".CO",
-    "hong kong": ".HK", "south korea": ".KS", "korea": ".KS", "taiwan": ".TW", "india": ".NS",
+    "hong kong": ".HK", "south korea": ".KS", "korea": ".KS", "korea, republic of": ".KS", "united states": "", "taiwan": ".TW", "india": ".NS",
     "italy": ".MI", "spain": ".MC", "singapore": ".SI", "norway": ".OL", "finland": ".HE",
     "belgium": ".BR", "ireland": ".IR", "israel": ".TA", "brazil": ".SA", "south africa": ".JO",
     "mexico": ".MX", "new zealand": ".NZ", "austria": ".VI", "portugal": ".LS", "poland": ".WA",

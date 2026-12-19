@@ -99,11 +99,37 @@ def vanguard(t):
     return out
 
 
+AV_ROW = re.compile(r'\{name:"((?:[^"\\]|\\.)*)",ticker:"([^"]*)",securityType:"([^"]*)",cusip:"[^"]*",isin:"[^"]*",sedol:"[^"]*",'
+                    r'shareQuantity:"[^"]*",contractCount:"[^"]*",baseMarketValue:"([^"]*)",weight:"([^"]*)",coupon:"[^"]*",'
+                    r'maturityDate:"[^"]*",sector:"[^"]*",country:"([^"]*)"\}')
+AV_SKIP = re.compile(r"cash|currency|future|treasury|repo|swap|forward|money market", re.I)
+
+
+def avantis(fid):
+    """Avantis embeds the full holdings list in the fund's total-holdings page source."""
+    url = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/%s/?type=etf" % fid
+    html = get(url, timeout=90).decode("utf-8", "replace")
+    seen, out = set(), []
+    for name, tk, sec, mv, wt, ctry in AV_ROW.findall(html):
+        key = (tk, name)
+        if key in seen or not tk or AV_SKIP.search(sec) or AV_SKIP.search(name):
+            continue
+        seen.add(key)
+        w = num(mv) or num(wt)
+        if w and w > 0:
+            out.append({"ticker": tk, "name": name, "weight": w, "country": ctry.title()})
+    if len(out) < 50:
+        raise ValueError("Avantis page %s: only %d holdings parsed (page layout may have changed)" % (fid, len(out)))
+    return out
+
+
 def load(t, src):
     mp = os.path.join(MANUAL, t + ".csv")
     if os.path.exists(mp):
         with open(mp, encoding="utf-8-sig", errors="replace") as f:
             return parse_csv(f.read()), "manual file"
+    if src.get("type") == "avantis":
+        return avantis(src["id"]), "avantis page %s" % src["id"]
     if src.get("type") == "vanguard":
         return vanguard(t), "vanguard"
     if src.get("type") == "csv" and src.get("url"):
