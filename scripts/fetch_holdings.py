@@ -81,7 +81,7 @@ ISO = {"JP":"Japan","GB":"United Kingdom","CA":"Canada","AU":"Australia","DE":"G
 
 
 def vanguard(t):
-    url = "https://investor.vanguard.com/vmf/api/%s/portfolio-holding/stock.json?start=1&count=20000" % t
+    url = "https://investor.vanguard.com/vmf/api/%s/portfolio-holding/stock.json?start=1&count=20000" % t.lower()
     hd = {"Referer": "https://investor.vanguard.com/investment-products/etfs/profile/%s" % t.lower()}
     items = find_list(jget(url, headers=hd))
     mv = [num(pick(x, ["marketValue"]) or "") for x in items]
