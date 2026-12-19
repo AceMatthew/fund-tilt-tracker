@@ -1,17 +1,209 @@
-200 text/html 1350267 chars; <tr rows 67
--- 'csv': 36 hits
-   ..."stylesheet"> <link href="../../../_app/immutable/assets/ContactButton.DRTKmUMB.css" rel="stylesheet"> <link href="../../../_app/immutable/assets/CSV.Ege-UKyk.css" rel="stylesheet"> </head> <body data-sveltekit-preload-data="hover" class="m-0"> <a href="#main-content" class="skip-link">Skip to main content</a> <div style="display: contents"...
-   ...px] text-[#1a1a1a] pl-4 pr-10 py-2 audience-selector-button-arrow svelte-1ywawnw\">\u003Cdiv class=\"audiende-selector-position svelte-1ywawnw\">\u003Csvg width=\"24px\" height=\"24px\" class=\"w-5 h-w-6 mr-[7px]\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\u003Cg id=\"SVGRepo_bgCarrier\" stroke-widt...
-   ...-solutions/retirement-trust-series/\" data-testid=\"navigationLinkTest-undefined\">\u003C!--[-->\u003C!---->Target Date Strategies \u003C!--[0-->\u003Csvg style=\"margin-left: 10px\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\u003Cpath d=\"M11.9998 5.66667H11.3332V4.33333C11.3332 2.49333 9.8398...
-   ...\u003C/div>\u003C!--]-->\u003C!--]-->\u003C/div> \u003Cbutton class=\"title-dropdown-menu-close-button svelte-n79kng\" aria-label=\"Close Menu\">\u003Csvg class=\"none\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" xmlns=\"http://www.w3.org/2000/svg\">\u003Cpath d=\"M14 1.41L12.59 0L7 5.59L1.41 0L0 1.41L5.59 7L0 12.59L1.41 14L7 8.41L12.59 14L14 12...
-   ...linkset-header-text svelte-pvurpr\">\u003Cspan class=\"title-dropdown-menu-content-column-linkset-header-label\">Monthly Field Guide\u003C/span> \u003Csvg class=\"title-dropdown-menu-content-column-linkset-header-icon svelte-pvurpr\" focusable=\"false\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-testid=\"ChevronRightIcon\">\u003Cpath d=\"M10 6 8....
-   ...t-column-linkset-header-text svelte-pvurpr\">\u003Cspan class=\"title-dropdown-menu-content-column-linkset-header-label\">Tax Center\u003C/span> \u003Csvg class=\"title-dropdown-menu-content-column-linkset-header-icon svelte-pvurpr\" focusable=\"false\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-testid=\"ChevronRightIcon\">\u003Cpath d=\"M10 6 8....
--- 'download': 0 hits
--- 'xls': 4 hits
-   ...ractCount:"0",baseMarketValue:"2196972.73",weight:"0.02%",coupon:"0",maturityDate:"",sector:"COMMUNICATION SERVICES",country:"UNITED STATES"},{name:"EXLSERVICE HOLDINGS INC COMMON STOCK USD.001",ticker:"EXLS",securityType:"COMMON STOCK",cusip:"302081104",isin:"US3020811044",sedol:"B07LST0",shareQuantity:"50619",contractCount:"0",baseMarketValue:"21781...
-   ...2%",coupon:"0",maturityDate:"",sector:"COMMUNICATION SERVICES",country:"UNITED STATES"},{name:"EXLSERVICE HOLDINGS INC COMMON STOCK USD.001",ticker:"EXLS",securityType:"COMMON STOCK",cusip:"302081104",isin:"US3020811044",sedol:"B07LST0",shareQuantity:"50619",contractCount:"0",baseMarketValue:"2178135.57",weight:"0.02%",coupon:"0",maturityDate:"",secto...
-   ....10145858,N\n'30190A104,'FG,'BM9XCN0,US30190A1043,F+G ANNUITIES + LIFE INC,USD,21345.0,19.43,414733.35,1.0,19.43,414733.35,0.00287097,N\n'302081104,'EXLS,'B07LST0,US3020811044,EXLSERVICEHOLDINGS INC,USD,50619.0,44.59,2257101.21,1.0,44.59,2257101.21,0.01562467,N\n'30212P303,'EXPE,'B748CK2,US30212P3038,EXPEDIA GROUP INC,USD,23199.0,234.95,5450605.05,1.0...
-   ...,'BM9XCN0,US30190A1043,F+G ANNUITIES + LIFE INC,USD,21345.0,19.43,414733.35,1.0,19.43,414733.35,0.00287097,N\n'302081104,'EXLS,'B07LST0,US3020811044,EXLSERVICEHOLDINGS INC,USD,50619.0,44.59,2257101.21,1.0,44.59,2257101.21,0.01562467,N\n'30212P303,'EXPE,'B748CK2,US30212P3038,EXPEDIA GROUP INC,USD,23199.0,234.95,5450605.05,1.0,234.95,5450605.05,0.037731...
--- 'export': 0 hits
--- urls ending csv/xlsx or under /download|/export: []
--- first table row sample: <tr class="border-b last:border-b-0 bg-white dark:bg-gray-800 dark:border-gray-700"><!--[--><td class="py-4 whitespace-nowrap font-medium dark:text-white px-0 text-gray800"><!--[-1--><!--[--><p class="text-lg whitespace-break-spaces">YTD MARKET PRICE TOTAL RETURN</p> <p class="text-[13px]" data-test-id="perfDailyNetYTD">As of 11/30/2026</p><!--]--><!--]--></td><!----> <td class="py-4 whitespace-nowrap dark:text-white text-blue950 text-lg font-medium text-right px-0 pb-8"><!--[-1--><!--[--><!---->11.87%<!--]--><!--]--></td><!----><!--]--></tr>
+AVUS via avantis(114): 1998 holdings, total MV 14260820217
+   AAPL    APPLE INC COMMON STOCK USD.00001   6.021% United States
+   MSFT    MICROSOFT CORP COMMON STOCK USD.00 4.236% United States
+   AMZN    AMAZON.COM INC COMMON STOCK USD.01 3.712% United States
+   NVDA    NVIDIA CORP COMMON STOCK USD.001   3.702% United States
+   META    META PLATFORMS INC CLASS A COMMON  2.668% United States
+   MU      MICRON TECHNOLOGY INC COMMON STOCK 2.172% United States
+   countries: ['United States']
+--- page titles for ids 1..200 (head only)
+1: HTTP 500
+2: HTTP 500
+3: HTTP 500
+4: HTTP 500
+5: HTTP 500
+6: View total holdings information for Avantis Global Equity UCITS ETF.
+7: View total holdings information for Avantis Global Small Cap Value UCITS ETF.
+8: View total holdings information for Avantis Emerging Markets Equity UCITS ETF.
+9: HTTP 500
+10: HTTP 500
+11: HTTP 500
+12: HTTP 500
+13: HTTP 500
+14: HTTP 500
+15: HTTP 500
+16: HTTP 500
+17: HTTP 500
+18: HTTP 500
+19: HTTP 500
+20: View total holdings information for Growth Fund.
+21: View total holdings information for Select Fund.
+22: View total holdings information for Ultra Fund.
+23: View total holdings information for Short-Term Government Fund.
+24: HTTP 500
+25: HTTP 500
+26: HTTP 500
+27: HTTP 500
+28: View total holdings information for Intermediate-Term Tax-Free Bond Fund.
+29: HTTP 500
+30: View total holdings information for Heritage Fund.
+31: View total holdings information for Balanced Fund.
+32: HTTP 500
+33: HTTP 500
+34: HTTP 500
+35: HTTP 500
+36: HTTP 500
+37: View total holdings information for Real Estate Fund.
+38: View total holdings information for Equity Income Fund.
+39: View total holdings information for Value Fund.
+40: View total holdings information for International Opportunities Fund.
+41: View total holdings information for International Growth Fund.
+42: HTTP 500
+43: View total holdings information for Emerging Markets Fund.
+44: View total holdings information for Strategic Allocation: Conservative Fund.
+45: View total holdings information for Strategic Allocation: Moderate Fund.
+46: View total holdings information for Strategic Allocation: Aggressive Fund.
+47: HTTP 500
+48: HTTP 500
+49: HTTP 500
+50: View total holdings information for Avantis Core Fixed Income Fund.
+51: HTTP 500
+52: HTTP 500
+53: View total holdings information for American Century Ultrashort Income ETF.
+54: View total holdings information for VP Avantis Global Equity Allocation Fund.
+55: HTTP 500
+56: View total holdings information for Avantis U.S. Small Cap Equity Fund.
+57: HTTP 500
+58: HTTP 500
+59: HTTP 500
+60: HTTP 500
+61: HTTP 500
+62: HTTP 500
+63: HTTP 500
+64: HTTP 500
+65: HTTP 500
+66: HTTP 500
+67: HTTP 500
+68: HTTP 500
+69: HTTP 500
+70: HTTP 500
+71: HTTP 500
+72: HTTP 500
+73: HTTP 500
+74: HTTP 500
+75: View total holdings information for Avantis Total Equity Markets ETF.
+76: View total holdings information for American Century Small Cap Growth Insights ETF.
+77: View total holdings information for American Century Small Cap Value Insights ETF.
+78: HTTP 500
+79: HTTP 500
+80: HTTP 500
+81: HTTP 500
+82: HTTP 500
+83: HTTP 500
+84: HTTP 500
+85: HTTP 500
+86: HTTP 500
+87: HTTP 500
+88: HTTP 500
+89: HTTP 500
+90: HTTP 500
+91: HTTP 500
+92: HTTP 500
+93: HTTP 500
+94: HTTP 500
+95: HTTP 500
+96: HTTP 500
+97: HTTP 500
+98: HTTP 500
+99: HTTP 500
+100: View total holdings information for Mid Cap Value Fund.
+101: View total holdings information for High-Yield Fund.
+102: View total holdings information for Focused Global Growth Fund.
+103: HTTP 500
+104: HTTP 500
+105: HTTP 500
+106: HTTP 500
+107: HTTP 500
+108: HTTP 500
+109: HTTP 500
+110: HTTP 500
+111: HTTP 500
+112: HTTP 500
+113: View total holdings information for Large Cap Equity Fund.
+114: View total holdings information for Avantis U.S. Equity ETF.
+115: HTTP 500
+116: View total holdings information for Avantis International Equity ETF.
+117: View total holdings information for Short Duration Inflation Protection Bond Fund.
+118: View total holdings information for Avantis Emerging Markets Equity ETF.
+119: View total holdings information for Avantis U.S. Small Cap Value ETF.
+120: View total holdings information for Avantis International Small Cap Value ETF.
+121: HTTP 500
+122: HTTP 500
+123: HTTP 500
+124: HTTP 500
+125: HTTP 500
+126: HTTP 500
+127: HTTP 500
+128: HTTP 500
+129: HTTP 500
+130: HTTP 500
+131: HTTP 500
+132: HTTP 500
+133: HTTP 500
+134: HTTP 500
+135: HTTP 500
+136: View total holdings information for Small Cap Growth Fund.
+137: HTTP 500
+138: HTTP 500
+139: HTTP 500
+140: HTTP 500
+141: HTTP 500
+142: HTTP 500
+143: HTTP 500
+144: HTTP 500
+145: HTTP 500
+146: HTTP 500
+147: View total holdings information for U.S. Government Money Market Fund.
+148: HTTP 500
+149: View total holdings information for Diversified Bond Fund.
+150: View total holdings information for One Choice Portfolio: Very Aggressive.
+151: View total holdings information for One Choice Portfolio: Aggressive.
+152: View total holdings information for One Choice Portfolio: Moderate.
+153: View total holdings information for One Choice Portfolio: Conservative.
+154: View total holdings information for One Choice Portfolio: Very Conservative.
+155: HTTP 500
+156: HTTP 500
+157: View total holdings information for Disciplined Growth Fund.
+158: HTTP 500
+159: HTTP 500
+160: HTTP 500
+161: HTTP 500
+162: HTTP 500
+163: HTTP 500
+164: HTTP 500
+165: HTTP 500
+166: HTTP 500
+167: HTTP 500
+168: HTTP 500
+169: HTTP 500
+170: HTTP 500
+171: HTTP 500
+172: HTTP 500
+173: HTTP 500
+174: HTTP 500
+175: HTTP 500
+176: HTTP 500
+177: HTTP 500
+178: HTTP 500
+179: HTTP 500
+180: HTTP 500
+181: HTTP 500
+182: HTTP 500
+183: HTTP 500
+184: HTTP 500
+185: HTTP 500
+186: HTTP 500
+187: HTTP 500
+188: HTTP 500
+189: HTTP 500
+190: HTTP 500
+191: HTTP 500
+192: HTTP 500
+193: HTTP 500
+194: HTTP 500
+195: HTTP 500
+196: HTTP 500
+197: HTTP 500
+198: HTTP 500
+199: HTTP 500
+200: HTTP 500
