@@ -19,5 +19,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data data/holdings data/symbols.json
+          git add docs/data data/holdings data/archive data/symbols.json
           git diff --cached --quiet || (git commit -m "Update holdings and style box" && git pull --rebase -q && git push)
