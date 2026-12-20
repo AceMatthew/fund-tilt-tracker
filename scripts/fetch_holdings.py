@@ -115,8 +115,15 @@ def avantis(fid):
     url = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/%s/?type=etf" % fid
     html = get(url, timeout=90).decode("utf-8", "replace")
     global LAST_ASOF
-    m = re.search(r"as of\s*(\d{1,2})/(\d{1,2})/(\d{4})", html, re.I)
-    LAST_ASOF = "%s-%02d-%02d" % (m.group(3), int(m.group(1)), int(m.group(2))) if m else None
+    ds = []
+    for mo, dy, yr in re.findall(r"as of\s*(\d{1,2})/(\d{1,2})/(\d{4})", html, re.I):
+        try:
+            d = dt.date(int(yr), int(mo), int(dy))
+        except ValueError:
+            continue
+        if d <= dt.date.today():
+            ds.append(d)
+    LAST_ASOF = max(ds).isoformat() if ds else None
     seen, out = set(), []
     for name, tk, sec, isin, mv, wt, ctry in AV_ROW.findall(html):
         key = (tk, name)
@@ -131,11 +138,12 @@ def avantis(fid):
     return out
 
 
-def dimensional(t):
+def dimensional(t, on=None):
     """Dimensional publishes a dated CSV per ETF: tools-blob.dimensional.com/etf/YYYYMMDD/TICKER.csv"""
     raw = asof = None
-    for k in range(0, 12):
-        d = dt.date.today() - dt.timedelta(days=k)
+    base = dt.date.fromisoformat(on) if on else dt.date.today()
+    for k in range(0, 6 if on else 12):
+        d = base - dt.timedelta(days=k)
         try:
             raw = get("https://tools-blob.dimensional.com/etf/%s/%s.csv" % (d.strftime("%Y%m%d"), t), tries=1).decode("utf-8-sig", "replace")
             asof = d.isoformat()
@@ -144,7 +152,7 @@ def dimensional(t):
             if e.code not in (403, 404):
                 raise
     if raw is None:
-        raise ValueError("no Dimensional file found for %s in the last 12 days" % t)
+        raise ValueError("no Dimensional file found for %s near %s" % (t, base))
     global LAST_ASOF
     out, unknown = [], set()
     for r in csv.DictReader(io.StringIO(raw)):
@@ -194,6 +202,41 @@ def load(t, src):
     raise ValueError("no source: set a url in config.json or add data/manual/%s.csv" % t)
 
 
+def normalize(items, us, symmap, cap, cut):
+    """Raw holdings -> [[yahoo symbol, name, weight (sums to 1), isin], ...] (cap/cutoff applied, same symbol rules everywhere)."""
+    items = [x for x in items if not SKIP.search(x["name"])]
+    items.sort(key=lambda x: -x["weight"])
+    tot = sum(x["weight"] for x in items)
+    kept, cum = [], 0.0
+    for x in items:
+        if len(kept) >= cap or cum / tot >= cut:
+            break
+        kept.append(x)
+        cum += x["weight"]
+    agg = {}
+    for x in kept:
+        isin = x.get("isin") or ""
+        s = (symmap.get(isin) or {}).get("sym") or ysym(x["ticker"], x["country"], us)
+        a = agg.setdefault(s, [s, x["name"][:28], 0.0, isin])
+        a[2] += x["weight"]
+    ks = sum(a[2] for a in agg.values())
+    return [[a[0], a[1], round(a[2] / ks, 6), a[3]] for a in agg.values()]
+
+
+def archive_snapshot(t, asof, rows, min_gap_days=6):
+    """Keep roughly weekly snapshots of funds whose providers publish no history (used for exact period-start weights later)."""
+    d = os.path.join(ROOT, "data", "archive", t)
+    os.makedirs(d, exist_ok=True)
+    try:
+        have = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json"))
+        if any(abs((dt.date.fromisoformat(h) - dt.date.fromisoformat(asof)).days) < min_gap_days for h in have):
+            return False
+    except ValueError:
+        pass
+    write_json(os.path.join(d, asof + ".json"), {"asof": asof, "rows": [[r[0], r[2]] for r in rows]})
+    return True
+
+
 def main(only=None):
     c = cfg()
     cap, cut = c["holdings"]["max_per_fund"], c["holdings"]["cumulative_cutoff"]
@@ -205,25 +248,11 @@ def main(only=None):
                 continue
             try:
                 items, how = load(t, c["sources"].get(t, {}))
-                items = [x for x in items if not SKIP.search(x["name"])]
-                items.sort(key=lambda x: -x["weight"])
-                tot = sum(x["weight"] for x in items)
-                kept, cum = [], 0.0
-                for x in items:
-                    if len(kept) >= cap or cum / tot >= cut:
-                        break
-                    kept.append(x)
-                    cum += x["weight"]
-                agg = {}
-                for x in kept:
-                    isin = x.get("isin") or ""
-                    s = (symmap.get(isin) or {}).get("sym") or ysym(x["ticker"], x["country"], g.get("us", False))
-                    a = agg.setdefault(s, [s, x["name"][:28], 0.0, isin])
-                    a[2] += x["weight"]
-                ks = sum(a[2] for a in agg.values())
-                rows = [[a[0], a[1], round(a[2] / ks, 6), a[3]] for a in agg.values()]
+                rows = normalize(items, g.get("us", False), symmap, cap, cut)
                 write_json(os.path.join(HOLD, t + ".json"),
                            {"fund": t, "fetched": now_iso()[:10], "asof": LAST_ASOF or now_iso()[:10], "source": how, "rows": rows})
+                if c["sources"].get(t, {}).get("type") != "dimensional":
+                    archive_snapshot(t, LAST_ASOF or now_iso()[:10], rows)
                 print("ok", t, len(rows), "holdings via", how)
             except Exception as e:
                 errors.append("%s holdings: %s" % (t, e))
