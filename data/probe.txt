@@ -1,43 +1,30 @@
-DFUS 20261218: 200, 2206 names
-  DFUS 20261217: 2207 names, one-way difference vs 12/18 = 0.7%, names only in old: 1
-  DFUS 20261211: 2213 names, one-way difference vs 12/18 = 2.8%, names only in old: 18
-  DFUS 20261130: 2217 names, one-way difference vs 12/18 = 3.9%, names only in old: 33
-  DFUS 20261118: 2223 names, one-way difference vs 12/18 = 4.1%, names only in old: 42
-  DFUS 20260930: 2233 names, one-way difference vs 12/18 = 9.2%, names only in old: 122
-  DFUS 20251231: 2397 names, one-way difference vs 12/18 = 14.9%, names only in old: 384
-  DFUS 20251218: 2400 names, one-way difference vs 12/18 = 14.9%, names only in old: 388
-DFAI 20261218: 200, 3738 names
-  DFAI 20261217: 3740 names, one-way difference vs 12/18 = 0.5%, names only in old: 2
-  DFAI 20261211: 3737 names, one-way difference vs 12/18 = 1.8%, names only in old: 8
-  DFAI 20261130: 3752 names, one-way difference vs 12/18 = 2.8%, names only in old: 32
-  DFAI 20261118: 3746 names, one-way difference vs 12/18 = 3.5%, names only in old: 43
-  DFAI 20260930: 3762 names, one-way difference vs 12/18 = 7.8%, names only in old: 106
-  DFAI 20251231: 3871 names, one-way difference vs 12/18 = 14.2%, names only in old: 425
-  DFAI 20251218: 3887 names, one-way difference vs 12/18 = 14.4%, names only in old: 443
-avantis (none)                 -> 200 1350307 bytes asof=11/30/2026
-avantis &date=2026-12-11       -> 200 1350307 bytes asof=11/30/2026
-avantis &asOfDate=2026-12-11   -> 200 1350307 bytes asof=11/30/2026
-avantis &asof=12/11/2026       -> 200 1350307 bytes asof=11/30/2026
-unresolved (22):
-  US09073M1045 TECH | Bio-Techne Corp. | wt 0.0164% | VTI
-  US00130H1059 AES | AES Corp. | wt 0.0154% | VTI
-  BMG9460G1015 VAL | Valaris Ltd. | wt 0.0066% | VTI
-  US68622V1061 OGN | Organon & Co. | wt 0.0052% | VTI
-  AEE000401019 ETISALAT | Emirates Telecommunications  | wt 0.0613% | VXUS
-  AEA000201011 ADCB | Abu Dhabi Commercial Bank PJ | wt 0.0441% | VXUS
-  AEA000801018 ADIB | Abu Dhabi Islamic Bank PJSC | wt 0.0267% | VXUS
-  AEA002001013 ALDAR | Aldar Properties PJSC | wt 0.0256% | VXUS
-  AEE01195A234 ADNOCGAS | Adnoc Gas plc | wt 0.0176% | VXUS
-  AEM001001019 2POINTZERO | Two Point Zero Group PJSC | wt 0.0162% | VXUS
-  AEA007301012 ADNOCDRILL | ADNOC Drilling Co. PJSC | wt 0.0110% | VXUS
-  CA04682R1073 ATH.TO | Athabasca Oil Corp. | wt 0.0102% | VXUS
-  AEE01268A239 ADNOCLS | ADNOC Logistics & Services | wt 0.0096% | VXUS
-  AEA006101017 ADNOCDIST | Abu Dhabi National Oil Co. f | wt 0.0080% | VXUS
-  AEE01376A248 AGILITY | Agility Global plc | wt 0.0060% | VXUS
-  HU0000073507 MTELEKOM | Magyar Telekom Telecommunica | wt 0.0059% | VXUS
-  AEA006501018 MODON | Modon Holding PSC | wt 0.0056% | VXUS
-  AEN000401010 NMDC | NMDC Group PJSC | wt 0.0053% | VXUS
-  CLP3697S1034 ANDINA-B | Embotelladora Andina SA Pref | wt 0.0050% | VXUS
-  INE1JAR25012 KRT.NS | Knowledge Realty Trust | wt 0.0050% | VXUS
-  AEE01072B225 BOROUGE | Borouge plc | wt 0.0050% | VXUS
-  US69932A1135 SKYD-WS | SKYDANCE CORP SKYDANCE CORP  | wt 0.0042% | AVUS
+=== fetch_holdings.py exit=0 13s
+  | ok VTI 2465 holdings via vanguard
+  | ok AVUS 1673 holdings via avantis page 114
+  | ok DFUS 1757 holdings via dimensional 2026-12-18
+  | ok VXUS 5988 holdings via vanguard
+  | ok AVDE 2825 holdings via avantis page 116
+  | ok DFAI 3040 holdings via dimensional 2026-12-18
+  | note: unmapped exchange codes for DFUS: ['U']
+  | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
+=== build_universe.py exit=0 24s
+  | us 2617 stocks; 23 unclassified
+  | intl 7038 stocks; 596 unclassified
+=== fetch_returns.py exit=0 107s
+  | asof 2026-12-18 | 9400 of 10012 stocks priced | currencies 36 | starts for {'AVUS': 2, 'DFUS': 5, 'AVDE': 2, 'DFAI': 5}
+  | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
+  | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
+  | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
+  | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'S', 'SQ', 'U']
+errors: {"holdings": [], "universe": [], "returns": []}
+returns.json 1.2 MB; stocks 10012; priced 9400
+starts: {'AVUS': [True, True, False, False, False], 'DFUS': [True, True, True, True, True], 'AVDE': [True, True, False, False, False], 'DFAI': [True, True, True, True, True]}
+pair | per period: actual gap / unexplained
+us asofs {'VTI': '2026-11-30', 'AVUS': '2026-12-18', 'DFUS': '2026-12-18'}
+VTI  -AVUS  | 1D +0.06/-0.07 | 1W +1.17/+0.36 | 1M +1.66/+0.52 | YTD -1.50/+0.30 | 1Y -1.29/+0.25
+VTI  -DFUS  | 1D -0.02/+0.01 | 1W -0.03/-0.24 | 1M +0.09/-0.49 | YTD +0.01/-0.47 | 1Y -0.08/-0.63
+AVUS -DFUS  | 1D -0.08/+0.08 | 1W -1.20/-0.60 | 1M -1.57/-1.01 | YTD +1.51/-0.78 | 1Y +1.20/-0.89
+intl asofs {'VXUS': '2026-11-30', 'AVDE': '2026-12-18', 'DFAI': '2026-12-18'}
+VXUS -AVDE  | 1D -0.37/-0.17 | 1W +0.92/+0.53 | 1M +1.29/+1.07 | YTD +0.81/+4.78 | 1Y +1.06/+5.38
+VXUS -DFAI  | 1D -0.46/-0.23 | 1W +0.29/-0.09 | 1M +0.55/+0.40 | YTD -0.57/+5.21 | 1Y -0.09/+5.91
+AVDE -DFAI  | 1D -0.10/-0.05 | 1W -0.63/-0.61 | 1M -0.74/-0.66 | YTD -1.38/+0.44 | 1Y -1.14/+0.54
