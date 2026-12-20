@@ -5,7 +5,7 @@ import bisect, calendar, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from common import *
 
-SUBC = {"GBp": "GBP", "GBX": "GBP", "ILA": "ILS", "ZAc": "ZAR", "ZAC": "ZAR"}
+SUBC = {"KWF": "KWD", "GBp": "GBP", "GBX": "GBP", "ILA": "ILS", "ZAc": "ZAR", "ZAC": "ZAR"}
 ALT = {".TW": ".TWO", ".TWO": ".TW", ".SZ": ".SS", ".SS": ".SZ"}
 
 
