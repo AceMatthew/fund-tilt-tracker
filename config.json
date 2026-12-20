@@ -48,7 +48,7 @@
     }
   },
   "holdings": {
-    "max_per_fund": 2500,
-    "cumulative_cutoff": 0.99
+    "max_per_fund": 6000,
+    "cumulative_cutoff": 0.999
   }
 }
