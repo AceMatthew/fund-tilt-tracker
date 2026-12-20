@@ -1,52 +1,52 @@
-=== fetch_holdings.py exit=0 9s
-  | ok VTI 2465 holdings via vanguard
+=== fetch_holdings.py exit=0 7s
   | ok AVUS 1673 holdings via avantis page 114
   | ok DFUS 1757 holdings via dimensional 2026-12-18
-  | ok VXUS 5988 holdings via vanguard
   | ok AVDE 2825 holdings via avantis page 116
   | ok DFAI 3040 holdings via dimensional 2026-12-18
+  | FAILED VTI HTTP Error 403: Forbidden
   | note: unmapped exchange codes for DFUS: ['U']
+  | FAILED VXUS HTTP Error 403: Forbidden
   | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
-=== build_universe.py exit=0 26s
-  | us 2617 stocks; 27 unclassified
-  | intl 7038 stocks; 679 unclassified
-=== fetch_returns.py exit=0 114s
-  | asof 2026-12-18 | 9401 of 10012 stocks priced | currencies 36 | starts for {'AVUS': 2, 'DFUS': 5, 'AVDE': 2, 'DFAI': 5}
-  | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
+=== build_universe.py exit=0 21s
+  | us 2246 stocks; 23 unclassified
+  | intl 4697 stocks; 215 unclassified
+=== fetch_returns.py exit=0 86s
+  | asof 2026-12-18 | 7093 of 7398 stocks priced | currencies 36 | starts for {'AVUS': 2, 'DFUS': 5, 'AVDE': 2, 'DFAI': 5}
   | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
   | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
   | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'S', 'SQ', 'U']
-errors: {"holdings": [], "universe": [], "returns": []}
-returns.json 1.2 MB; stocks 10012; priced 9401
+  | note: unmapped exchange codes for DFAI: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'N', 'Q', 'S', 'SQ', 'U']
+errors: {"holdings": ["VTI holdings: HTTP Error 403: Forbidden", "VXUS holdings: HTTP Error 403: Forbidden"], "universe": [], "returns": []}
+returns.json 1.0 MB; stocks 7398; priced 7093
 starts: {'AVUS': [True, True, False, False, False], 'DFUS': [True, True, True, True, True], 'AVDE': [True, True, False, False, False], 'DFAI': [True, True, True, True, True]}
 pair | per period: actual gap / unexplained
 us asofs {'VTI': '2026-11-30', 'AVUS': '2026-12-18', 'DFUS': '2026-12-18'}
-VTI  -AVUS  | 1D +0.06/-0.07 | 1W +1.17/+0.36 | 1M +1.66/+0.52 | YTD -1.50/+0.30 | 1Y -1.29/+0.25
-VTI  -DFUS  | 1D -0.02/+0.01 | 1W -0.03/-0.24 | 1M +0.09/-0.49 | YTD +0.01/-0.47 | 1Y -0.08/-0.63
-AVUS -DFUS  | 1D -0.08/+0.08 | 1W -1.20/-0.60 | 1M -1.57/-1.01 | YTD +1.51/-0.78 | 1Y +1.20/-0.89
+VTI  -AVUS  | 1D +0.06/-0.08 | 1W +1.17/+0.34 | 1M +1.66/+0.51 | YTD -1.50/+0.08 | 1Y -1.29/-0.02
+VTI  -DFUS  | 1D -0.02/+0.00 | 1W -0.03/-0.26 | 1M +0.09/-0.51 | YTD +0.01/-0.69 | 1Y -0.08/-0.90
+AVUS -DFUS  | 1D -0.08/+0.08 | 1W -1.20/-0.60 | 1M -1.57/-1.01 | YTD +1.51/-0.78 | 1Y +1.20/-0.88
 intl asofs {'VXUS': '2026-11-30', 'AVDE': '2026-12-18', 'DFAI': '2026-12-18'}
-VXUS -AVDE  | 1D -0.37/-0.17 | 1W +0.92/+0.53 | 1M +1.29/+1.07 | YTD +0.81/+4.78 | 1Y +1.06/+5.38
-VXUS -DFAI  | 1D -0.46/-0.23 | 1W +0.29/-0.09 | 1M +0.55/+0.40 | YTD -0.57/+5.26 | 1Y -0.09/+5.96
-AVDE -DFAI  | 1D -0.10/-0.05 | 1W -0.63/-0.61 | 1M -0.74/-0.66 | YTD -1.38/+0.49 | 1Y -1.14/+0.59
+VXUS -AVDE  | 1D -0.37/-0.21 | 1W +0.92/+0.55 | 1M +1.29/+1.14 | YTD +0.81/+0.18 | 1Y +1.06/-0.21
+VXUS -DFAI  | 1D -0.46/-0.26 | 1W +0.29/-0.06 | 1M +0.55/+0.48 | YTD -0.57/-1.38 | 1Y -0.09/-1.72
+AVDE -DFAI  | 1D -0.10/-0.05 | 1W -0.63/-0.61 | 1M -0.74/-0.66 | YTD -1.38/-1.55 | 1Y -1.14/-1.51
 VXUS vs AVDE YTD: biggest contributors (impact, sym, name, startwt VXUS%, startwt AVDE%, current VXUS wt%, YTD return%)
-   -3.755 ADNH         Abu Dhabi National Hotels  3.632 0.000 cur 0.003 ret -99
-   +0.837 2330.TW      Taiwan Semiconductor Manufac 3.095 0.000 cur 4.189 ret +31
-   +0.683 000660.KS    SK hynix Inc.              0.666 0.000 cur 1.345 ret +106
-   +0.580 005930.KS    Samsung Electronics Co. Ltd. 0.985 0.000 cur 1.671 ret +63
-   -0.564 0700.HK      Tencent Holdings Ltd.      1.206 0.000 cur 0.701 ret -43
-   -0.410 9988.HK      Alibaba Group Holding Ltd. 0.868 0.000 cur 0.519 ret -43
-   +0.242 2454.TW      MediaTek Inc.              0.170 0.000 cur 0.445 ret +146
-   +0.179 RGEDF        Richter Gedeon Nyrt        -0.157 0.000 cur 0.013 ret -110
+   +0.938 2330.TW      Taiwan Semiconductor Manufac 3.468 0.000 cur 4.480 ret +31
+   +0.765 000660.KS    SK hynix Inc.              0.746 0.000 cur 1.438 ret +106
+   +0.650 005930.KS    Samsung Electronics Co. Ltd. 1.103 0.000 cur 1.787 ret +63
+   -0.632 0700.HK      Tencent Holdings Ltd.      1.351 0.000 cur 0.749 ret -43
+   -0.459 9988.HK      Alibaba Group Holding Ltd. 0.973 0.000 cur 0.554 ret -43
+   +0.271 2454.TW      MediaTek Inc.              0.191 0.000 cur 0.476 ret +146
+   +0.120 005935.KS    Samsung Electronics Co. Ltd. 0.142 0.000 cur 0.253 ret +89
    +0.108 NVO          NOVO NORDISK A/S SPONS ADR A 0.000 0.439 cur 0.000 ret -21
-   +0.107 005935.KS    Samsung Electronics Co. Ltd. 0.126 0.000 cur 0.236 ret +89
-   -0.099 REP.MC       Repsol SA                  0.048 0.209 cur 0.082 ret +65
-   -0.095 NOVO-B.CO    Novo Nordisk A/S Class B   0.401 0.000 cur 0.325 ret -20
-   -0.094 1810.HK      Xiaomi Corp. Class B       0.221 0.000 cur 0.144 ret -39
+   -0.107 NOVO-B.CO    Novo Nordisk A/S Class B   0.450 0.000 cur 0.347 ret -20
+   -0.105 1810.HK      Xiaomi Corp. Class B       0.248 0.000 cur 0.154 ret -39
+   -0.095 REP.MC       Repsol SA                  0.054 0.209 cur 0.088 ret +65
+   -0.090 EL.PA        EssilorLuxottica SA        0.259 0.076 cur 0.141 ret -45
+   -0.090 RELIANCE.NS  Reliance Industries Ltd.   0.340 0.000 cur 0.267 ret -22
+   +0.088 009150.KS    Samsung Electro-Mechanics Co 0.028 0.000 cur 0.102 ret +312
+   -0.085 PRX.AS       Prosus NV                  0.211 0.031 cur 0.107 ret -43
    +0.081 BCS          BARCLAYS PLC SPONS ADR ADR 0.000 0.376 cur 0.000 ret -18
-   -0.080 RELIANCE.NS  Reliance Industries Ltd.   0.304 0.000 cur 0.250 ret -22
-   +0.078 009150.KS    Samsung Electro-Mechanics Co 0.025 0.000 cur 0.095 ret +312
-   +0.078 PGHN.SW      Partners Group Holding AG  0.064 0.233 cur 0.041 ret -43
-   +0.077 RHM.DE       Rheinmetall AG             0.214 0.346 cur 0.096 ret -54
-extreme YTD returns (>+400% or <-80%): 39 of 9287 priced
-  e.g. SPHXF -382%, ICTEF -357%, RGEDF -110%, ADNH -99%, EYPT -99%, SMU -99%, CABO -97%, IMM.AX -95%, VRRM -93%, VTY.L -93%, 000500.KS +457%, 036930.KQ +488%, AGL +491%, XPML11.SA +517%, CRNA.OL +680%, MRNA +716%, BDOUF +1686%, NXSN.TA +9338%
-VXUS current weight unpriced: 0.95%; start weights sum of top 20 names: 19.2%
+   -0.080 3690.HK      Meituan Dianping Class B   0.207 0.000 cur 0.127 ret -35
+   +0.080 0939.HK      China Construction Bank Corp 0.243 0.000 cur 0.303 ret +37
+extreme YTD returns (>+400% or <-80%): 21 of 7020 priced
+  e.g. CABO -97%, IMM.AX -95%, VRRM -93%, VTY.L -93%, BFF.MI -92%, 2020.OL -88%, AHTS.OL -88%, GEOS -87%, MARK -86%, SYR.AX -85%, OPEN -80%, ATEX +411%, ERAS +428%, 036930.KQ +488%, AGL +491%, CRNA.OL +680%, MRNA +716%, BDOUF +1686%
+VXUS current weight unpriced: 0.43%; start weights sum of top 20 names: 17.9%
