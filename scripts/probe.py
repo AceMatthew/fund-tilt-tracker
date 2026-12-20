@@ -36,4 +36,23 @@ try:
             out.append("%-5s-%-5s | %s" % (A, B, " | ".join(row)))
 except Exception as e:
     out.append("summary failed: %s" % e)
+
+try:
+    d = D("intl.json"); A, B, p = "VXUS", "AVDE", 3
+    wa, wb = start(d, A, p), start(d, B, p); rb = R["funds"][B][p]; cur = dict(d["funds"][A])
+    rows = []
+    for k in set(wa) | set(wb):
+        r = R["stocks"].get(k, [None] * 5)[p]
+        if r is None: continue
+        rows.append(((wa.get(k, 0) - wb.get(k, 0)) * (r - rb), k, d["meta"].get(k, [k])[0], wa.get(k, 0) * 100, wb.get(k, 0) * 100, cur.get(k, 0) * 100, r))
+    rows.sort(key=lambda x: -abs(x[0]))
+    out.append("VXUS vs AVDE YTD: biggest contributors (impact, sym, name, startwt VXUS%, startwt AVDE%, current VXUS wt%, YTD return%)")
+    for x in rows[:18]: out.append("  %+7.3f %-12s %-26s %.3f %.3f cur %.3f ret %+.0f" % x)
+    ext = [(r, k) for k, v in R["stocks"].items() for r in [v[p]] if r is not None and (r > 400 or r < -80)]
+    out.append("extreme YTD returns (>+400%% or <-80%%): %d of %d priced" % (len(ext), sum(1 for v in R["stocks"].values() if v[p] is not None)))
+    out.append("  e.g. " + ", ".join("%s %+.0f%%" % (k, r) for r, k in sorted(ext)[:10] + sorted(ext)[-8:]))
+    tot_a = sum(w for k, w in cur.items() if R["stocks"].get(k, [None])[p] is None)
+    out.append("VXUS current weight unpriced: %.2f%%; start weights sum of top 20 names: %.1f%%" % (tot_a * 100, sum(sorted(wa.values(), reverse=True)[:20]) * 100))
+except Exception as e:
+    out.append("diag failed: %s" % e)
 save(); print("\n".join(out)[:3500])
