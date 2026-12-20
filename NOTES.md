@@ -50,3 +50,13 @@ Dimensional dated CSV `tools-blob.dimensional.com/etf/YYYYMMDD/TICKER.csv`) -> `
   Rebuild error (rebuilt minus actual, pp): US 1D ~0 (AVUS -0.08); intl 1D +1.0 to +1.2 (ETF-vs-foreign-close timing, still open); intl YTD/1Y now +0.4 to +2.0 (was 6-8).
   Remaining US YTD/1Y error ~+0.3 to +1.7 (holdings snapshot vs turnover, tail truncation). Fixed KWF (Kuwaiti fils) currency -> KWD in SUBC.
   Open ideas: step 7 (align Asian stocks to next US day for past 1D gaps; NAV snapshots); show per-fund "rebuild error" on the page.
+- 2026-12-20 (later): branch feature/exact-start-holdings. (1) Avantis as-of bug fixed (page has several "as of" dates; now uses the latest <= today). (2) Dimensional keeps dated CSVs back >= 1 year:
+  fetch_returns.py now loads each fund's holdings AT each period start (Dimensional: exact file; others: nearest saved snapshot within 10 days from data/archive/<fund>/<date>.json,
+  written ~weekly by fetch_holdings.py and archive_holdings.py (daily prices workflow, Avantis only)), rolls them to the exact start date, publishes returns.json "starts"; page uses them when present.
+  (3) Bad price data guard: returns <= -97% or > +2500% dropped; start-weight adjustments bounded to [0.2x, 5x] (one glitchy stock, ADNH -99%, had created -3.8pp of fake impact).
+  (4) holdings cap raised to 6000 names / 99.9% coverage.
+  (5) Vanguard answered HTTP 403 once from the runner after many requests today. A change to retry with a browser User-Agent was BLOCKED by the safety check (it looked like evading bot protection) and was NOT applied.
+      Current behavior stays: on failure keep the last good holdings and show a warning banner. Do not add UA spoofing unless the user explicitly asks.
+  Gap-level unexplained (pp) after these: 1D <= 0.3; YTD/1Y mostly within ~1 (VTI-AVUS +0.08/-0.02, VXUS-AVDE +0.18/-0.21); worst remaining DFAI pairs ~ -1.5 (intra-period trading not modeled).
+  Unresolved symbols (22) are tiny (mostly Abu Dhabi/Dubai listings Yahoo lacks): ~0.4% of VXUS, 0.04% of VTI. Start-of-period accuracy for AVUS/AVDE/VTI/VXUS improves as archive snapshots accumulate (1M after a month, YTD after a Jan 1 snapshot, 1Y after a year).
+  Possible next steps: chain-link monthly Dimensional snapshots to model intra-period trading; SEC N-PORT for historical Avantis/Vanguard holdings; Asian next-day alignment for 1D.
