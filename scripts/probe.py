@@ -1,30 +1,54 @@
-import json, os, subprocess, sys, time, urllib.request, urllib.error
+import csv, io, json, os, re, urllib.request, urllib.error
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
+UA = {"User-Agent": "Mozilla/5.0 (compatible; fund-tilt-tracker/1.0)"}
 out = []
 def save(): open(os.path.join(root, "data", "probe.txt"), "w").write("\n".join(out))
-# 1) Stooq coverage
-for s in ("aapl.us", "bp.uk", "7203.jp", "0700.hk", "sap.de", "nesn.ch", "asml.nl", "bhp.au", "shop.ca", "1155.my", "2330.tw"):
+def get(u, t=60):
     try:
-        r = urllib.request.urlopen(urllib.request.Request("https://stooq.com/q/d/l/?s=%s&i=d" % s, headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
-        b = r.read().decode("utf-8", "replace")
-        out.append("stooq %-8s %s %d bytes | %s" % (s, r.status, len(b), " / ".join(b.splitlines()[:2] + b.splitlines()[-1:])[:150]))
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b""
     except Exception as e:
-        out.append("stooq %-8s ERR %s" % (s, str(e)[:80]))
-save()
-# 2) real pipeline with a limited resolver
-env = dict(os.environ, RESOLVE_LIMIT="60")
-for step in ("fetch_holdings.py", "build_universe.py", "fetch_returns.py"):
-    t0 = time.time(); r = subprocess.run([sys.executable, os.path.join(here, step)], capture_output=True, text=True, timeout=1500, cwd=root, env=env)
-    out.append("=== %s exit=%s %.0fs" % (step, r.returncode, time.time() - t0))
-    out += ["  | " + l[:180] for l in (r.stdout.strip().splitlines()[-4:] + r.stderr.strip().splitlines()[-3:]) if "Deprecat" not in l]
+        return 0, str(e)[:60].encode()
+# 1) Dimensional history + turnover
+def dim(t, d):
+    st, b = get("https://tools-blob.dimensional.com/etf/%s/%s.csv" % (d, t))
+    if st != 200: return st, None
+    w = {}
+    for r in csv.DictReader(io.StringIO(b.decode("utf-8-sig", "replace"))):
+        try: w[r["ticker"]] = w.get(r["ticker"], 0) + float(r["weight"])
+        except Exception: pass
+    return st, w
+for t in ("DFUS", "DFAI"):
+    st0, cur = dim(t, "20261218")
+    out.append("%s 20261218: %s, %d names" % (t, st0, len(cur or {})))
+    for d in ("20261217", "20261211", "20261130", "20261118", "20260930", "20251231", "20251218"):
+        st, w = dim(t, d)
+        if w and cur:
+            names = set(w) | set(cur)
+            turn = sum(abs(w.get(k, 0) - cur.get(k, 0)) for k in names) / 2
+            out.append("  %s %s: %d names, one-way difference vs 12/18 = %.1f%%, names only in old: %d" % (t, d, len(w), turn * 100, len(set(w) - set(cur))))
+        else:
+            out.append("  %s %s: HTTP %s" % (t, d, st))
     save()
-t0 = time.time(); r = subprocess.run([sys.executable, os.path.join(here, "resolve_symbols.py")], capture_output=True, text=True, timeout=1500, cwd=root, env=env)
-out.append("=== resolve_symbols.py exit=%s %.0fs" % (r.returncode, time.time() - t0))
-out += ["  | " + l[:200] for l in (r.stdout.strip().splitlines()[-8:] + r.stderr.strip().splitlines()[-6:])]
-try:
-    sm = json.load(open(os.path.join(root, "data", "symbols.json")))
-    out.append("mapped %d, failed %d" % (len(sm["map"]), len(sm["fail"])))
-    out += ["  map %s -> %s (%s)" % (k, v["sym"], v["src"]) for k, v in list(sm["map"].items())[:25]]
-except Exception as e:
-    out.append("symbols.json read failed: %s" % e)
-save(); print("\n".join(out)[:3000])
+# 2) Avantis: any date parameter?
+base = "https://www.avantisinvestors.com/avantis-investments/en-us/total-holdings/114/?type=etf"
+for q in ("", "&date=2026-12-11", "&asOfDate=2026-12-11", "&asof=12/11/2026"):
+    st, b = get(base + q, 90)
+    m = re.search(r"as of\s*(\d{1,2}/\d{1,2}/\d{4})", b.decode("utf-8", "replace"), re.I)
+    out.append("avantis %-22s -> %s %d bytes asof=%s" % (q or "(none)", st, len(b), m.group(1) if m else None))
+save()
+# 3) unresolved holdings
+sm = json.load(open(os.path.join(root, "data", "symbols.json")))
+names = {}
+for t in ("VTI", "AVUS", "DFUS", "VXUS", "AVDE", "DFAI"):
+    try:
+        for r in json.load(open(os.path.join(root, "data", "holdings", t + ".json")))["rows"]:
+            if len(r) > 3: names[r[3]] = (r[0], r[1], r[2], t)
+    except Exception: pass
+out.append("unresolved (%d):" % len(sm["fail"]))
+for isin in sm["fail"]:
+    n = names.get(isin)
+    out.append("  %s %s" % (isin, "%s | %s | wt %.4f%% | %s" % (n[0], n[1], n[2] * 100, n[3]) if n else "(no longer held)"))
+save(); print("\n".join(out)[:3500])

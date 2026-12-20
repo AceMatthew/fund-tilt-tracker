@@ -38,10 +38,15 @@ Dimensional dated CSV `tools-blob.dimensional.com/etf/YYYYMMDD/TICKER.csv`) -> `
         candidate Yahoo symbols (exchCode->suffix); verify via Yahoo chart; cache in `data/symbols.json` {isin: {sym, src, date}} (+ failures, retry after 30 days).
 - [x] 3. `fetch_holdings.py` applies `data/symbols.json` overrides by ISIN.
 - [x] 4. Orchestrate in `scripts/run_all.py` (holdings -> universe -> returns -> resolve -> if new mappings, rerun once); point `update-holdings.yml` at it.
-- [ ] 5. Test on runner via probe branch; check unpriced share; merge to main (with rollback branch).
-- [ ] 6. Stooq fallback for anything Yahoo cannot price (first test its coverage: UK/HK/etc.).
+- [x] 5. (runner test PASSED: 51 of 60 sample unpriced holdings resolved; merge done below) Test on runner via probe branch; check unpriced share; merge to main (with rollback branch).
+- [x] 6. DROPPED: Stooq is unreachable from GitHub runners (11/11 requests timed out on 2026-12-19). No second price source for now.
 - [ ] 7. Optional: 1D alignment of Asian stocks to next US day; NAV snapshots.
 
 ## Log
 - 2026-12-19: notes file created; plan above agreed with user. Rollback branches so far: rollback/20261218-2102, 20261219-0503, -0519, -0600, -1551, -1559.
 - 2026-12-19: steps 1-4 coded on branch `feature/symbol-resolver` (NOT yet merged to main). Offline tests pass (fake network). Next: real-network test on probe branch, then merge to main with rollback branch.
+- 2026-12-19: runner test of resolver OK (Yahoo search by ISIN did most of the work; OpenFIGI resolved few; name-match check rejects wrong companies). Merging feature/symbol-resolver to main. After merge the user must run update-holdings (now runs scripts/run_all.py) so holdings files gain ISINs and the resolver runs at full scale. Then check docs/data/status.json "resolver" and unpriced share (script: compare returns.json None share per fund). Remaining ideas: step 7 (Asian 1D alignment / NAV snapshots).
+- 2026-12-20: user ran update-holdings with run_all.py. Resolver: 489 of 511 unpriced holdings resolved (22 failed, retry after 30 days); priced 5498 of 5530; <1% of any fund unpriced.
+  Rebuild error (rebuilt minus actual, pp): US 1D ~0 (AVUS -0.08); intl 1D +1.0 to +1.2 (ETF-vs-foreign-close timing, still open); intl YTD/1Y now +0.4 to +2.0 (was 6-8).
+  Remaining US YTD/1Y error ~+0.3 to +1.7 (holdings snapshot vs turnover, tail truncation). Fixed KWF (Kuwaiti fils) currency -> KWD in SUBC.
+  Open ideas: step 7 (align Asian stocks to next US day for past 1D gaps; NAV snapshots); show per-fund "rebuild error" on the page.

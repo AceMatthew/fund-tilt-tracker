@@ -1,1 +1,1 @@
-{"sample":false,"returns_updated":"2026-12-19T15:56Z","holdings_updated":"2026-12-19T15:53Z","errors":{"holdings":[],"universe":[],"returns":[]},"universe_updated":"2026-12-19T15:53Z"}
+{"sample":false,"returns_updated":"2026-12-20T03:02Z","holdings_updated":"2026-12-20T03:00Z","errors":{"holdings":[],"universe":[],"returns":["no FX rate for KWF; those stocks are left unpriced"]},"universe_updated":"2026-12-20T03:01Z","resolver":{"date":"2026-12-20","tried":511,"resolved":489,"total_mapped":489}}
