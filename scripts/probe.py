@@ -20,7 +20,7 @@ try:
         if st_: return {k: w for k, w in st_}
         w = dict(d["funds"][f]); s = sd.get(d.get("asofs", {}).get(f), {}); o = {}; t = 0
         for k, x in w.items():
-            r = R["stocks"].get(k, [None] * 5)[p]; v = x if r is None else x * (1 + s.get(k, 0) / 100) / (1 + r / 100); o[k] = v; t += v
+            r = R["stocks"].get(k, [None] * 5)[p]; v = x if r is None else x * min(max(1 + s.get(k, 0) / 100, 0.2), 5) / max(1 + r / 100, 0.2); o[k] = v; t += v
         return {k: v / t for k, v in o.items()}
     out.append("pair | per period: actual gap / unexplained")
     for g in ("us", "intl"):
