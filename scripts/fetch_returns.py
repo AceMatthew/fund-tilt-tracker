@@ -26,6 +26,11 @@ def series(sym):
     return [d for d, _ in pts], [p for _, p in pts], SUBC.get(cur, cur), names
 
 
+def sane(v):
+    """Drop impossible/implausible returns (bad price data): at or below -97% or above +2500% in the period."""
+    return v if v is not None and -0.97 < v < 25 else None
+
+
 def back(d, months):
     y, m = d.year, d.month - months
     while m <= 0:
@@ -163,7 +168,7 @@ def main():
     def rets(ser):
         if not ser:
             return [None] * 5
-        out = [usd(ser, ref, asof) for ref in refs]
+        out = [sane(usd(ser, ref, asof)) for ref in refs]
         return [None if v is None else round(v * 100, 3) for v in out]
 
     fr = {t: rets(fs.get(t)) for t in funds}
@@ -171,7 +176,7 @@ def main():
     since = {}
     for d in sorted(asofs):
         if d < asof:
-            since[d] = {s: round(v * 100, 3) for s, v in ((s, usd(ser, d, asof)) for s, ser in ss.items() if ser) if v is not None}
+            since[d] = {s: round(v * 100, 3) for s, v in ((s, sane(usd(ser, d, asof))) for s, ser in ss.items() if ser) if v is not None}
 
     starts = {}
     for t in funds:
@@ -185,7 +190,7 @@ def main():
             o, tot = {}, 0.0
             for s, x in w.items():
                 r = ratio(ss[s], sd, refs[p]) if ss.get(s) and sd != refs[p] else None
-                v = x * (1 + (r or 0.0))
+                v = x * min(max(1 + (r or 0.0), 0.2), 5.0)  # limit how far one stock's weight can move (guards against bad data)
                 o[s] = v
                 tot += v
             per.append([[s, round(v / tot, 6)] for s, v in o.items()] if tot else None)
